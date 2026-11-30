@@ -21,8 +21,21 @@ and what failing takes from you. The full thesis hangs in the domed Rotunda, beh
                          Lobby
 ```
 
-Each gallery has an intro panel with its part of the thesis. Its picture frames and plinths are **empty slots**
-("Exhibit coming soon") waiting for the team's exhibits.
+Each gallery has an intro panel with its part of the thesis, framed exhibits on every wall and a display case.
+Click any of them for the full text and sources. The museum pairs *David Copperfield* with *Little Dorrit* and
+modern data on student debt and emergency savings:
+
+| Room | What's in it |
+| --- | --- |
+| Lobby | The pitch, the team, Dickens's own family debt (1824), and Phiz's *Little Dorrit Leaving the Marshalsea* |
+| Rotunda | The statue, the thesis, and cases on Micawber's formula, the Father of the Marshalsea, Little Dorrit's Party and "five per cent" |
+| 1. The Price Up Front | Betsey's £1,000 premium, no refunds, Dickens at twelve, the middle-income squeeze (Houle), Betsey's "ruin" |
+| 2. Ways to Pay | Three ways to pay, Betsey finds the capital, *Mr. Merdle a Borrower*, Micawber's I.O.U.s, Traddles co-signs, Merdle's shadow |
+| 3. What Failure Takes | *The Marshalsea Becomes an Orphan*, Little Mother, Micawber's arrest, Clennam in prison, Merdle's "complaint", who caught them |
+| 4. Same Price, Different Weight | Federal Reserve 2025 data on savings, student-loan repayment and the $400 emergency; the Wisconsin grant experiment; Utah's debt-to-jail pipeline; families as backers |
+
+Exhibit images are in `assets/images/`. To change a placard or chart's wording, edit `tools/graphics/make_graphics.py`
+and run it (it needs Python with Playwright); exhibit descriptions live in `js/config.js`.
 
 ## Running it
 
@@ -145,3 +158,8 @@ lib/three/        Three.js library (MIT license)
 - Statue face: "Infinite, 3D Head Scan" by Lee Perry-Smith (www.triplegangers.com / www.ir-ltd.net),
   licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), from the three.js examples.
 - Wood floor textures and the Three.js library: three.js authors (MIT license).
+- *Little Dorrit* illustrations: Hablot K. Browne ("Phiz"), 1855–57, public domain; scanned from the Everyman's
+  Library edition (Alfred A. Knopf, 1992) via the Internet Archive.
+- Placards and charts: the David Destroyers. Data from the Federal Reserve Board's *Economic Well-Being of U.S.
+  Households in 2025*, Goldrick-Rab et al. (2016) and Houle (2014); quotations from *David Copperfield*,
+  *Little Dorrit* and Forster's *Life of Charles Dickens*. Full sources are listed in each exhibit's text.
