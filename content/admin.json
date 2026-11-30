@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "rounds": 600000,
+  "salt": "nD+Cqz7LiJ3Ba9INvx7bBg==",
+  "iv": "KG+H22MyEPCCWmxS",
+  "token": "TObOvQELhm8yDbUM1ZbPTmjw4R89YKiDJTPDHDOXU7Xa+NXOt8n53SIsUR1bInjddPwosrODZWtf3ZqJS0EDImp5Z1NCGVjAtigicJNV7kXUAgxSkCNPgOWsrefRLA0hFcZZ/TVQl5n4r9boDA=="
+}
