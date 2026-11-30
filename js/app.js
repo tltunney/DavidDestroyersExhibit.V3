@@ -110,7 +110,11 @@ prepare(); // what's there so far, so the first look around is already smooth
 captureReflectionsWhenLoaded(built, () => {
   prepare();
   renderer.render(scene, camera); // draws the shadows once, with every room shown
-  setLoading(null);
+  setLoading('Checking how fast this computer draws…');
+  setTimeout(() => {
+    calibrate();
+    setLoading(null);
+  }, 50);
 });
 
 const spawn = MUSEUM.spawn ?? {};
@@ -149,12 +153,67 @@ window.addEventListener('resize', () => {
   sizeComposer();
 });
 
+// ---------------------------------------------------------------- picking the sharpness once
+// Behind the start screen, time a few frames of the two busiest views (the lobby and the rotunda)
+// and choose how many pixels to draw so a frame takes at most about 12 ms (60 frames a second
+// with room to spare). Choosing once, up front, avoids the resolution stepping down in hitches
+// after the visitor has started walking.
+const FRAME_BUDGET_MS = 12;
+const MIN_PIXEL_RATIO = 0.6;
+function timeFrame() {
+  const gl = renderer.getContext();
+  const px = new Uint8Array(4);
+  showNearby();
+  draw(0);
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // waits for the graphics chip to finish
+  const start = performance.now();
+  for (let i = 0; i < 4; i++) {
+    draw(0);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  }
+  return (performance.now() - start) / 4;
+}
+function slowestView() {
+  const position = camera.position.clone();
+  const rotation = camera.rotation.clone();
+  let worst = timeFrame(); // where the visitor starts
+  const rotunda = ROOMS.find((r) => r.shape === 'octagon');
+  if (rotunda) {
+    teleportTo(rotunda);
+    worst = Math.max(worst, timeFrame());
+  }
+  camera.position.copy(position);
+  camera.rotation.copy(rotation);
+  showNearby();
+  return worst;
+}
+function setPixelRatio(ratio) {
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  sizeComposer();
+}
+function calibrate() {
+  let ms = slowestView();
+  if (ms > FRAME_BUDGET_MS * 1.3 && getQuality() === 'high') {
+    setQuality('standard', { auto: true });
+    ms = slowestView();
+  }
+  if (ms <= FRAME_BUDGET_MS) return;
+  const current = renderer.getPixelRatio();
+  // the work grows with the number of pixels, which goes with the square of the ratio
+  const ratio = Math.max(MIN_PIXEL_RATIO, Math.floor(current * Math.sqrt(FRAME_BUDGET_MS / ms) * 20) / 20);
+  if (ratio < current) {
+    setPixelRatio(ratio);
+    ceiling = ratio;
+  }
+}
+
 // ---------------------------------------------------------------- keeping it smooth
-// Every two seconds of walking, check the frame rate. Below 50 frames a second, first draw fewer
-// pixels (down to one per screen pixel), then switch off the high-graphics effects, then draw fewer
-// pixels still. Sharpness comes back only after a run of smooth checks, and never to a level that
-// already proved too slow, so it settles instead of bouncing up and down.
-const MIN_PIXEL_RATIO = 0.7;
+// A safety net for what the check above missed (another tab busy, a laptop on battery saver): every
+// two seconds of walking, check the frame rate. Below 50 frames a second, first draw fewer pixels
+// (down to one per screen pixel), then switch off the high-graphics effects, then draw fewer pixels
+// still. Sharpness comes back only after a run of smooth checks, and never to a level that already
+// proved too slow, so it settles instead of bouncing up and down.
 let sampleStart = performance.now();
 let sampleFrames = 0;
 let smoothRuns = 0;
@@ -179,11 +238,7 @@ function keepSmooth(now) {
     smoothRuns = 0;
     next = current + 0.1;
   }
-  if (next !== current) {
-    renderer.setPixelRatio(next);
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    sizeComposer();
-  }
+  if (next !== current) setPixelRatio(next);
 }
 
 // ---------------------------------------------------------------- frame loop
@@ -195,9 +250,12 @@ renderer.setAnimationLoop((now) => {
   for (const animate of animators) animate(clock.elapsedTime);
   updateUI();
   showNearby();
+  draw(dt);
+});
+function draw(dt) {
   if (getQuality() === 'high' && composer) composer.render(dt);
   else renderer.render(scene, camera);
-});
+}
 
 // handy for debugging in the browser console: museum.teleport('rotunda')
 window.museum = {

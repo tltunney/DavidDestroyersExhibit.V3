@@ -11,6 +11,7 @@ const INTERACT_DISTANCE = 6;
 const GRAVITY = 18;
 const JUMP_SPEED = 4.4; // about half a meter off the floor
 const STRIDE = 0.75;
+const EASE = 9; // how quickly walking speeds up and slows down (higher is snappier)
 
 export const controls = new PointerLockControls(camera, document.body);
 
@@ -24,6 +25,7 @@ export function placePlayer(x, z, facing) {
   camera.position.set(x, EYE_HEIGHT, z);
   camera.rotation.set(0, typeof facing === 'number' ? facing : FACING[facing] ?? 0, 0);
   jumpY = jumpV = bobY = 0;
+  velocity.set(0, 0, 0);
 }
 
 export function teleportTo(room) {
@@ -69,6 +71,7 @@ export function jump() {
 const forward = new THREE.Vector3();
 const right = new THREE.Vector3();
 const move = new THREE.Vector3();
+const velocity = new THREE.Vector3(); // meters a second, eased toward where the keys point
 const UP = new THREE.Vector3(0, 1, 0);
 
 export function updateMovement(dt) {
@@ -88,25 +91,33 @@ export function updateMovement(dt) {
     r = joystick.x;
     speed = WALK_SPEED * 1.4 * Math.min(1, Math.hypot(f, r)); // push further to go faster
   }
-  if (!f && !r) {
-    bobY *= Math.max(0, 1 - dt * 8); // settle after walking
-    return;
+  // ease into and out of walking instead of starting and stopping dead, which reads as a jolt
+  move.set(0, 0, 0);
+  if (f || r) {
+    camera.getWorldDirection(forward);
+    forward.y = 0;
+    forward.normalize();
+    right.crossVectors(forward, UP);
+    move.addScaledVector(forward, f).addScaledVector(right, r).normalize().multiplyScalar(speed);
   }
-  camera.getWorldDirection(forward);
-  forward.y = 0;
-  forward.normalize();
-  right.crossVectors(forward, UP);
-  move.set(0, 0, 0).addScaledVector(forward, f).addScaledVector(right, r).normalize().multiplyScalar(speed * dt);
+  velocity.lerp(move, 1 - Math.exp(-EASE * dt));
+  if (!f && !r && velocity.lengthSq() < 1e-4) velocity.set(0, 0, 0);
   // move one axis at a time so the visitor slides along walls
   const pos = camera.position;
   const x0 = pos.x;
   const z0 = pos.z;
-  if (!blocked(pos.x + move.x, pos.z)) pos.x += move.x;
-  if (!blocked(pos.x, pos.z + move.z)) pos.z += move.z;
+  if (!blocked(pos.x + velocity.x * dt, pos.z)) pos.x += velocity.x * dt;
+  else velocity.x = 0;
+  if (!blocked(pos.x, pos.z + velocity.z * dt)) pos.z += velocity.z * dt;
+  else velocity.z = 0;
   const walked = Math.hypot(pos.x - x0, pos.z - z0);
   if (walked && jumpY === 0) {
+    // a gentle, rounded rise and fall with each step (no sharp bounce at the bottom)
     gait += (walked / STRIDE) * Math.PI;
-    bobY = -0.012 + Math.abs(Math.sin(gait)) * 0.024;
+    const strength = Math.min(1, velocity.length() / WALK_SPEED);
+    bobY = (Math.sin(gait) ** 2 - 0.5) * 0.018 * strength;
+  } else {
+    bobY *= Math.max(0, 1 - dt * 8); // settle after walking
   }
 }
 
