@@ -88,11 +88,14 @@ GitHub Pages republishes the site in about a minute.
 
 **First-time setup (once for the whole team):**
 
-1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens →
-   Generate new token**.
+1. Sign in to GitHub as the repository's owner. In the museum, choose **Admin mode**: the setup box has
+   a button that opens GitHub's new-token page. (By hand: your **profile picture → Settings →
+   Developer settings** at the bottom of the left menu **→ Personal access tokens → Fine-grained tokens →
+   Generate new token**. It's in your *account* settings; the repository's own Settings page has no
+   Developer settings.)
 2. **Repository access:** *Only select repositories* → this repository.
 3. **Permissions → Repository permissions → Contents:** *Read and write*. Give it an expiration date
-   after the class ends.
+   after the class ends, then **Generate token** and copy it.
 4. In the museum, choose **Admin mode**, paste the token, and choose a team password (10+ characters;
    a few random words work well).
 

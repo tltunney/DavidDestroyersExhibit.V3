@@ -26,6 +26,19 @@ async function passwordKey(password, salt, rounds) {
   const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: rounds, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
+// GitHub's page for making a fine-grained token, with what it allows filled in where GitHub supports
+// that (anything it doesn't recognise is ignored, and the steps say what to pick either way).
+function tokenPage(repo) {
+  const params = new URLSearchParams({
+    name: 'Museum admin',
+    description: `Lets the museum's admin mode save exhibit edits to ${repo}`,
+    target_name: repo.split('/')[0],
+    expires_in: '366',
+    contents: 'write',
+  });
+  return `https://github.com/settings/personal-access-tokens/new?${params}`;
+}
+
 async function lockToken(token, password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -242,11 +255,13 @@ export class Admin {
     const d = this.dialog(html`
       <h2>Set up admin mode</h2>
       <p>This is done once. Afterwards, anyone with the team password can edit exhibits.</p>
+      <p><a class="admin-token-link" href="${tokenPage(this.repo)}" target="_blank" rel="noopener">Open GitHub's “new token” page ↗</a></p>
       <ol>
-        <li>On GitHub, open <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> and choose <b>Generate new token</b>.</li>
-        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${this.repo}</b>.</li>
-        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Give it an expiration date after your class ends.</li>
-        <li>Paste the token below and choose a team password.</li>
+        <li>Sign in to GitHub as <b>${this.repo.split('/')[0]}</b> (who owns the repository) and click the link above. It opens your <b>account</b> settings, not the repository's settings; if it doesn't open, click your profile picture (top right) → <b>Settings</b> → <b>Developer settings</b> (bottom of the left menu) → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+        <li>Give it a name (say <i>Museum admin</i>) and an expiration date after your class ends.</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${this.repo.split('/')[1]}</b>.</li>
+        <li>Under <b>Permissions</b>, click <b>Add permissions</b> (or open <b>Repository permissions</b>), find <b>Contents</b> and set it to <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it (it starts with <code>github_pat_</code>), paste it below and choose a team password.</li>
       </ol>
       <form>
         <label for="admin-token">GitHub token</label>
