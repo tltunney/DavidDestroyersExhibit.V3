@@ -100,6 +100,7 @@ const PITCH = 'Debt doesn\'t decide who succeeds. It decides what trying costs, 
 const img = (name) => `assets/images/${name}.jpg`;
 const PHIZ = 'Illustration: Hablot K. Browne ("Phiz"), 1855–57, public domain. Scanned from the Everyman\'s Library edition of Little Dorrit (Knopf, 1992), Internet Archive.';
 const GRAPHIC = 'Exhibit graphic by the David Destroyers.';
+const DCPHIZ = 'Illustration: after Hablot K. Browne ("Phiz"), 1849–50, wood engraving by J. W. Orr (New York), public domain. From Project Gutenberg\'s illustrated David Copperfield (eBook #766).';
 
 export const ROOMS = [
   // ------------------------------------------------------------- LOBBY (Victorian)
@@ -224,6 +225,7 @@ export const ROOMS = [
       {
         type: 'case', x: -4, z: -9.5, rotation: 23,
         image: img('case-micawber-formula'),
+        prop: 'ledger',
         title: 'Micawber\'s Formula', subtitle: 'David Copperfield, ch. 12',
         description: [
           '"Annual income twenty pounds, annual expenditure nineteen nineteen six, result happiness. Annual income twenty pounds, annual expenditure twenty pounds ought and six, result misery." (ch. 12)',
@@ -234,6 +236,7 @@ export const ROOMS = [
       {
         type: 'case', x: 4, z: -9.5, rotation: -23,
         image: img('phiz-pensioner-entertainment'),
+        prop: 'key',
         title: 'The Father of the Marshalsea', subtitle: 'Little Dorrit, bk. 1, ch. 31',
         description: [
           'After more than twenty years inside, William Dorrit becomes "the Father of the Marshalsea" (bk. 1, ch. 6), accepting small gifts from departing prisoners as tributes. In this scene he patronizes Old Nandy, a workhouse pensioner, while his family looks on.',
@@ -244,16 +247,18 @@ export const ROOMS = [
       {
         type: 'case', x: -9.5, z: 3.5, rotation: 110,
         image: img('phiz-little-dorrits-party'),
-        title: 'Little Dorrit\'s Party', subtitle: 'Little Dorrit, bk. 1, ch. 14',
+        prop: 'sewing',
+        title: 'Little Dorrit\'s Needlework', subtitle: 'Little Dorrit, bk. 1, chs. 5, 7, 14',
         description: [
-          'Amy Dorrit and the childlike Maggy, locked out of the Marshalsea after the gates close, spend the night outside until the prison opens again.',
-          'Debt does not stay with the debtor. Amy was born in the prison, works from childhood to support her father, and lives by its rules even when she is outside it.',
+          'Amy Dorrit was born in the Marshalsea. As a child she asks a milliner to teach her needlework, and as a young woman she "let herself out to do needlework" by the day, which is how she first enters the Clennam house (53; bk. 1, ch. 5).',
+          'Debt does not stay with the debtor. Phiz\'s illustration, Little Dorrit\'s Party, shows Amy and the childlike Maggy locked out of the prison after the gates close, spending the night outside.',
           PHIZ,
         ],
       },
       {
         type: 'case', x: 9.5, z: 3.5, rotation: -110,
         image: img('case-five-per-cent'),
+        prop: 'coins',
         title: 'Five Per Cent', subtitle: 'In both novels',
         description: [
           'When Betsey offers to "find the capital" for the Micawbers to emigrate, Micawber refuses a gift: "I could not receive it as a gift … but if a sufficient sum could be advanced, say at five per cent interest, per annum" (David Copperfield, ch. 52).',
@@ -290,21 +295,32 @@ export const ROOMS = [
           ),
       },
       {
-        type: 'painting', wall: 'west', at: -4, image: img('g1-no-other-claim'),
-        title: 'Betsey Pays', subtitle: 'David Copperfield, ch. 23',
+        type: 'painting', wall: 'south', at: 4.2, width: 1.15, height: 1.63, image: img('phiz-dc-known-to-aunt'),
+        title: 'I Make Myself Known to My Aunt', subtitle: 'David Copperfield, ch. 13',
         description: [
-          '"I have no other claim upon my means … and you are my adopted child." Betsey pays David\'s premium without hesitation and without asking to be repaid. David never has to wonder whether he can afford a future; he only has to choose one.',
-          'Today: Jason Houle finds that parents\' income and education strongly predict whether young adults borrow for college at all. Students with wealthier, college-educated parents are the most protected.',
-          'Sources: Dickens, David Copperfield, ch. 23; Houle, "Disparities in Debt," Sociology of Education 87.1 (2014). ' + GRAPHIC,
+          'Having run away from Murdstone and Grinby\'s warehouse, David walks from London to Dover, ragged and penniless, and introduces himself to the aunt he has never met.',
+          'It is the moment David\'s life acquires a backer. Dickens, who at the same age had been put to work in a blacking warehouse, gives his hero the rescue he never had.',
+          'Source: Dickens, David Copperfield, ch. 13; Forster, The Life of Charles Dickens. ' + DCPHIZ,
         ],
       },
       {
-        type: 'painting', wall: 'west', at: 3.5, image: img('g1-no-refunds'),
-        title: 'No Refunds', subtitle: 'David Copperfield, ch. 35',
+        type: 'painting', wall: 'west', at: -4, width: 1.55, height: 2.05, image: img('phiz-dc-momentous-interview'),
+        title: 'The Momentous Interview', subtitle: 'David Copperfield, ch. 14',
         description: [
-          'When Betsey announces she is ruined, David asks Spenlow and Jorkins to cancel his articles and return part of the premium. Each partner blames the other, and David concludes that "the recovery of my aunt\'s thousand pounds was out of the question" (ch. 35).',
-          'Today: tuition is paid before anyone knows whether the degree will pay off, and federal student loans are much harder to discharge in bankruptcy than most debts (11 U.S.C. § 523(a)(8)). The buyer carries the risk.',
-          'Source: Dickens, David Copperfield, ch. 35. ' + GRAPHIC,
+          'Betsey Trotwood faces down the Murdstones and keeps the runaway David. From this scene on, David has a backer.',
+          'Years later she pays his £1,000 premium without asking to be repaid: "I have no other claim upon my means … and you are my adopted child" (ch. 23). David never has to wonder whether he can afford a future; he only has to choose one.',
+          'Today: Jason Houle finds that students whose parents are wealthier and college-educated are the least likely to borrow for college at all.',
+          'Sources: Dickens, David Copperfield, chs. 14, 23; Houle, Sociology of Education 87.1 (2014). ' + DCPHIZ,
+        ],
+      },
+      {
+        type: 'painting', wall: 'west', at: 3.5, image: img('phiz-dc-aunt-astonishes'),
+        title: 'My Aunt Astonishes Me', subtitle: 'David Copperfield, ch. 34',
+        description: [
+          'Betsey arrives at David\'s rooms with her luggage, her cat and her birds, and announces that she is ruined.',
+          'David asks Spenlow and Jorkins to cancel his articles and return part of the premium. Each partner blames the other, and he concludes that "the recovery of my aunt\'s thousand pounds was out of the question" (ch. 35). The entry price is nonrefundable.',
+          'Today: tuition is paid before anyone knows whether the degree will pay off, and student loans are much harder to discharge in bankruptcy than most debts (11 U.S.C. § 523(a)(8)).',
+          'Source: Dickens, David Copperfield, chs. 34–35. ' + DCPHIZ,
         ],
       },
       {
@@ -336,6 +352,7 @@ export const ROOMS = [
       },
       {
         type: 'case', x: 0, z: -3.5, rotation: 0, image: img('case-betsey-consols'),
+        prop: 'fortune',
         title: 'Betsey\'s "Ruin"', subtitle: 'David Copperfield, ch. 54',
         description: [
           'Betsey\'s fortune was £8,000 in Consols. She sold £3,000 herself: £1,000 paid for David\'s articles, and £2,000 she kept "secretly for a rainy day." The other £5,000 was taken through Uriah Heep\'s fraud, and Traddles and Micawber recover "the whole money" (ch. 54).',
@@ -367,12 +384,22 @@ export const ROOMS = [
           ),
       },
       {
-        type: 'painting', wall: 'west', at: -4, image: img('g2-find-the-capital'),
-        title: 'Betsey Finds the Capital', subtitle: 'David Copperfield, chs. 52, 54',
+        type: 'painting', wall: 'south', at: 4.3, width: 1.6, height: 1.13, image: img('g2-traddles'),
+        title: 'Traddles Co-signs', subtitle: 'David Copperfield, ch. 34',
         description: [
-          'After Heep is exposed, Betsey offers to "find the capital" for the Micawbers to emigrate: "Could be? Can be and shall be, on your own terms" (ch. 52).',
-          'When Traddles warns that Heep\'s remaining claims will get Micawber "constantly arrested," Betsey answers that "he must be constantly set free again" (ch. 54). Micawber was never unwilling to pay; he lacked a backer. In Australia he becomes a district magistrate and sends small sums home toward his old debts (chs. 60, 63).',
-          'Source: Dickens, David Copperfield. ' + GRAPHIC,
+          'Traddles lends his name to one of Micawber\'s bills. When it goes unpaid, "the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand" (ch. 34), the first furniture of a couple saving to marry.',
+          'Goodwill without capital simply spreads the loss. Today a co-signer is liable for a loan the borrower cannot pay.',
+          'Source: Dickens, David Copperfield, chs. 27, 34. ' + GRAPHIC,
+        ],
+      },
+      {
+        type: 'painting', wall: 'west', at: -4, image: img('phiz-dc-emigrants'),
+        title: 'The Emigrants', subtitle: 'David Copperfield, ch. 57',
+        description: [
+          'The Micawbers sail for Australia, on Betsey\'s money. After Heep is exposed she offers to "find the capital": "Could be? Can be and shall be, on your own terms" (ch. 52).',
+          'When Traddles warns that Heep\'s claims will get Micawber "constantly arrested," Betsey answers that "he must be constantly set free again" (ch. 54). He is arrested once more at the suit of Heep on the eve of sailing, and the debt is paid for him (ch. 57).',
+          'Micawber was never unwilling to pay; he lacked a backer. In Australia he becomes a district magistrate and sends small sums home toward his old debts (chs. 60, 63).',
+          'Source: Dickens, David Copperfield. ' + DCPHIZ,
         ],
       },
       {
@@ -385,22 +412,21 @@ export const ROOMS = [
         ],
       },
       {
-        type: 'painting', wall: 'east', at: -4, image: img('g2-ious'),
-        title: 'Micawber\'s I.O.U.s', subtitle: 'David Copperfield, ch. 52',
+        type: 'painting', wall: 'east', at: -4, image: img('phiz-dc-somebody-turns-up'),
+        title: 'Somebody Turns Up', subtitle: 'David Copperfield, ch. 17',
         description: [
-          'Working as Heep\'s clerk, Micawber has to ask his employer for advances, which were "secured by I O U\'s and other similar acknowledgments, known to the legal institutions of this country" (ch. 52).',
-          'A borrower with no backer hands the lender leverage. Heep uses Micawber\'s debts to keep him silent until Micawber finally exposes him.',
-          'Gill Ballinger reads Micawber\'s debts as part of a "moral economy" of trust and obligation. The novel shows its limit: trust rescues Micawber only when the person trusting him has money.',
-          'Sources: Dickens, David Copperfield, ch. 52; Ballinger, Dickens Studies Annual 46 (2015). ' + GRAPHIC,
+          'Micawber, always waiting for "something to turn up," meets Uriah Heep at the Heeps\' house. It is the start of a dangerous connection.',
+          'Later, working as Heep\'s clerk, Micawber has to ask his employer for advances, which were "secured by I O U\'s and other similar acknowledgments, known to the legal institutions of this country" (ch. 52). A borrower with no backer hands the lender leverage, and Heep uses it to keep him silent.',
+          'Sources: Dickens, David Copperfield, chs. 17, 52. ' + DCPHIZ,
         ],
       },
       {
-        type: 'painting', wall: 'east', at: 3.5, image: img('g2-traddles'),
-        title: 'Traddles Co-signs', subtitle: 'David Copperfield, ch. 34',
+        type: 'painting', wall: 'east', at: 3.5, image: img('phiz-dc-valedictory-remarks'),
+        title: 'Mr. Micawber Delivers Some Valedictory Remarks', subtitle: 'David Copperfield, ch. 36',
         description: [
-          'Traddles lends his name to one of Micawber\'s bills. When it goes unpaid, "the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand" (ch. 34), the first furniture of a couple saving to marry.',
-          'Goodwill without capital simply spreads the loss. Today a co-signer is liable for a loan the borrower cannot pay.',
-          'Source: Dickens, David Copperfield, chs. 27, 34. ' + GRAPHIC,
+          'Leaving London, Micawber settles his debt to Traddles, who had put his name to two of his bills, by handing him a new I.O.U. "for forty-one, ten, eleven and a half." He is "happy to recover my moral dignity" (ch. 36).',
+          'David observes that this "was quite the same to Mr. Micawber as paying the money." Gill Ballinger reads Micawber\'s debts as part of a "moral economy" of trust and obligation. The scene shows its limit: goodwill without capital only moves the debt around.',
+          'Sources: Dickens, David Copperfield, ch. 36; Ballinger, Dickens Studies Annual 46 (2015). ' + DCPHIZ,
         ],
       },
       {
@@ -415,6 +441,7 @@ export const ROOMS = [
       },
       {
         type: 'case', x: 0, z: -3.5, rotation: 0, image: img('case-shadow'),
+        prop: 'tophat',
         title: 'His Shadow', subtitle: 'Little Dorrit, bk. 2, ch. 16',
         description: [
           'When Merdle visits Mr. Dorrit, "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (614; bk. 2, ch. 16). Dickens compares them to the sick laid in the path of an apostle.',
@@ -443,6 +470,15 @@ export const ROOMS = [
             'In Dickens: Betsey catches David and Micawber. William Dorrit waits twenty-plus years for an inheritance. No one catches Merdle.\n' +
             'Today: the same missed payment, with or without savings or family behind it.',
           ),
+      },
+      {
+        type: 'painting', wall: 'south', at: 4.3, width: 1.6, height: 1.02, image: img('phiz-dc-penitents'),
+        title: 'I Am Shown Two Interesting Penitents', subtitle: 'David Copperfield, ch. 61',
+        description: [
+          'Near the end of the novel David tours a model prison and finds Uriah Heep there, convicted of fraud and forgery on the Bank of England, performing humility for the visitors.',
+          'Heep rose with no money or status behind him, by leverage over other people\'s debts. When his schemes failed, no one caught him. Poverty does not excuse him, but it narrowed his routes and removed his safety net.',
+          'Source: Dickens, David Copperfield, ch. 61. ' + DCPHIZ,
+        ],
       },
       {
         type: 'painting', wall: 'west', at: -4, width: 1.6, height: 2.2, image: img('phiz-little-mother'),
@@ -491,6 +527,7 @@ export const ROOMS = [
       },
       {
         type: 'case', x: 0, z: -3, rotation: 0, image: img('case-who-caught-them'),
+        prop: 'scales',
         title: 'Who Caught Them?', subtitle: 'Same mistake, different cushion',
         description: [
           'David: Betsey\'s hidden £2,000 and recovered fortune. Recovers.',
@@ -583,6 +620,7 @@ export const ROOMS = [
       },
       {
         type: 'case', x: 0, z: -3, rotation: 0, image: img('case-families-28'),
+        prop: 'mortarboard',
         title: 'Families Become the Backer', subtitle: 'Federal Reserve, 2025 data',
         description: [
           '28 percent of adults with student loans owe money for a child\'s or grandchild\'s education.',

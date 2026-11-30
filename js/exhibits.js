@@ -12,6 +12,7 @@ import { surfaceMaps } from './textures.js';
 import { MAT, displayMaterial, setMap, fitPhoto, addWallLighting, decal, GLOW_TEX } from './materials.js';
 import { artTexture, emptySlotTexture, labelTexture, textPanelTexture, plaqueTexture, posterTexture } from './art.js';
 import { piece, rodBetween } from './util.js';
+import { buildProp } from './props.js';
 
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
@@ -320,10 +321,16 @@ function buildCase(room, ex) {
   piece(card, new THREE.PlaneGeometry(0.6, 0.42), cardMat, 0, 0.24, 0);
   g.add(card);
   book.userData.dynamic = card.userData.dynamic = true; // shown or hidden by edits
+  // a small model on the felt (see js/props.js); the photo then only shows in the visitor's info panel
+  const prop = ex.prop ? buildProp(ex.prop) : null;
+  if (prop) {
+    prop.position.set(0, 0.92, 0);
+    g.add(prop);
+  }
   ex.refresh = () => {
-    book.visible = !!ex.title && !ex.image;
-    card.visible = !!ex.image;
-    if (ex.image) fitPhoto(ex.image, 0.6 / 0.42, '#1d1a17', (tex) => setMap(cardMat, tex));
+    book.visible = !!ex.title && !ex.image && !prop;
+    card.visible = !!ex.image && !prop;
+    if (ex.image && !prop) fitPhoto(ex.image, 0.6 / 0.42, '#1d1a17', (tex) => setMap(cardMat, tex));
   };
   ex.refresh();
   g.traverse((m) => {

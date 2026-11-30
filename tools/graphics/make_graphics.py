@@ -103,16 +103,6 @@ G['g1-premium'] = (*N, ACC['g1'], 1.0, f"""
 </div>
 {foot('Source: Dickens, David Copperfield, chs. 23, 35')}""")
 
-G['g1-no-other-claim'] = (*L, ACC['g1'], 1.0, quote_card('Gallery 1 · The backer', 'Betsey Pays',
-    'I have no other claim upon my means … and you are my adopted child.', '— Betsey Trotwood to David, <i>David Copperfield</i>, ch. 23',
-    'Sources: Dickens, David Copperfield; Houle, Sociology of Education (2014)',
-    today='Students whose parents are wealthier and college-educated are the least likely to borrow at all.', qs=56))
-
-G['g1-no-refunds'] = (*L, ACC['g1'], 1.0, quote_card('Gallery 1 · No refunds', 'Paid Up Front, Kept for Good',
-    '… the recovery of my aunt\'s thousand pounds was out of the question.', '— David, after asking to cancel his articles, <i>David Copperfield</i>, ch. 35',
-    'Sources: Dickens, David Copperfield; 11 U.S.C. § 523(a)(8)',
-    today='Tuition is paid before anyone knows whether the degree will pay off, and student loans are much harder to discharge in bankruptcy than most debts.', qs=54))
-
 G['g1-cambridge'] = (*L, ACC['g1'], 1.0, quote_card('Gallery 1 · Dickens at twelve', 'The Entry Price He Never Got',
     'They could hardly have been more so, if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge.',
     '— Charles Dickens on his parents\' contentment while he worked in the blacking warehouse, quoted in Forster\'s <i>Life of Charles Dickens</i> (1872)',
@@ -136,16 +126,6 @@ G['g2-three-ways'] = (*N, ACC['g2'], 1.0, f"""
 </div>
 <div style="font-family:Cardo;font-size:calc(var(--k) * 40px);text-align:center;margin-top:24px">The price is the same. <span style="color:var(--acc)">The terms are not.</span></div>
 {foot('Sources: Dickens, David Copperfield and Little Dorrit; Houle; Federal Reserve, Economic Well-Being of U.S. Households in 2025')}""")
-
-G['g2-find-the-capital'] = (*L, ACC['g2'], 1.0, quote_card('Gallery 2 · The backer arrives', 'Betsey Finds the Capital',
-    'Could be? Can be and shall be, on your own terms.', '— Betsey Trotwood, offering Micawber the money to emigrate, <i>David Copperfield</i>, ch. 52',
-    'Source: Dickens, David Copperfield, chs. 52, 54',
-    today='When Traddles warns that Micawber will be "constantly arrested," Betsey answers that "he must be constantly set free again" (ch. 54).', qs=60))
-
-G['g2-ious'] = (*L, ACC['g2'], 1.0, quote_card('Gallery 2 · Paying with debt', 'Micawber\'s I.O.U.s',
-    '… those advances were secured by I O U\'s and other similar acknowledgments, known to the legal institutions of this country.',
-    '— Micawber, exposing how Uriah Heep held him, <i>David Copperfield</i>, ch. 52', 'Source: Dickens, David Copperfield, ch. 52',
-    today='A borrower with no backer hands the lender leverage. Heep uses Micawber\'s debts to control him.', qs=50))
 
 G['g2-traddles'] = (*L, ACC['g2'], 1.0, quote_card('Gallery 2 · Someone else\'s credit', 'Traddles Co-signs',
     '… the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand.',

@@ -1,5 +1,5 @@
 {
-  "version": "20261130.223343",
+  "version": "20261130.233531",
   "modules": [
     "admin.js",
     "ao.js",
@@ -13,6 +13,7 @@
     "materials.js",
     "music.js",
     "player.js",
+    "props.js",
     "reflections.js",
     "rooms.js",
     "rotunda.js",
