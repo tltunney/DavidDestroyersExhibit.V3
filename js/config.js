@@ -89,7 +89,7 @@ const passage = (text) => (SHOW_PASSAGES ? text : '');
 const THESIS =
   'In David Copperfield and Little Dorrit, as today, adulthood comes with an entry price that almost no one can pay up front alone. ' +
   'People pay it with family backing, with status that lenders and institutions accept in place of cash, or with debt, and backing and ' +
-  'status set the terms of that debt. David, backed by Betsey, borrows from a position where mistakes are recoverable. Micawber and ' +
+  'status set the terms of that debt. David, backed by Betsey, starts from a position where mistakes are recoverable. Micawber and ' +
   'William Dorrit borrow with nothing behind them, so one default means the debtors\' prison, and Merdle shows how far status alone can ' +
   'stretch credit before it collapses onto everyone else. Debt works much the same way now: family wealth and socioeconomic standing ' +
   'decide who borrows at the lowest risk and who cannot recover from a single setback. The same mistake costs people very different amounts.';
