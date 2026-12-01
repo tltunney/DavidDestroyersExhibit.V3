@@ -121,7 +121,7 @@ G['g2-three-ways'] = (*N, ACC['g2'], 1.0, f"""
 <style>.col{{font-size:calc(var(--k)*35px)}} .col h2{{font-size:calc(var(--k)*44px)}}</style><div class="kicker">Gallery 2 · Ways to pay</div><h1>Three Ways to Pay the Entry Price</h1><div class="rule"></div>
 <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
  <div class="col"><h2>1. A backer</h2><span class="lbl">Dickens</span>Betsey pays David's £1,000 premium; Doyce and Meagles free Clennam.<span class="lbl">Today</span>Parents, family savings, grants.</div>
- <div class="col"><h2>2. Status</h2><span class="lbl">Dickens</span>Mr. Merdle borrows on his name alone, until it collapses.<span class="lbl">Today</span>Credit scores, credentials, a co-signer's good name.</div>
+ <div class="col"><h2>2. Status</h2><span class="lbl">Dickens</span>Mr. Merdle raises money on his name alone, until it collapses.<span class="lbl">Today</span>Credit scores, credentials, a co-signer's good name.</div>
  <div class="col"><h2>3. Debt</h2><span class="lbl">Dickens</span>Micawber's bills and I.O.U.s; William Dorrit's twenty-plus years inside.<span class="lbl">Today</span>Student loans, credit cards, parents borrowing for a child.</div>
 </div>
 <div style="font-family:Cardo;font-size:calc(var(--k) * 40px);text-align:center;margin-top:24px">The price is the same. <span style="color:var(--acc)">The terms are not.</span></div>
@@ -129,8 +129,8 @@ G['g2-three-ways'] = (*N, ACC['g2'], 1.0, f"""
 
 G['g2-traddles'] = (*L, ACC['g2'], 1.0, quote_card('Gallery 2 · Someone else\'s credit', 'Traddles Co-signs',
     '… the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand.',
-    '— Traddles, after lending his name to Micawber\'s bill, <i>David Copperfield</i>, ch. 34', 'Source: Dickens, David Copperfield, ch. 34',
-    today='Goodwill without capital spreads the loss. A co-signer is liable when the borrower cannot pay.', qs=52))
+    '— Traddles, after a broker breaks up the Micawber household where he lodges, <i>David Copperfield</i>, ch. 34', 'Source: Dickens, David Copperfield, chs. 34, 36',
+    today='Traddles had put his name to two of Micawber\'s bills (ch. 36). Goodwill without capital spreads the loss; a co-signer is liable when the borrower cannot pay.', qs=50))
 
 G['case-micawber-formula'] = (*C, ACC['rot'], 1.0, f"""
 <div class="kicker">David Copperfield, ch. 12</div><h1 style="font-size:calc(var(--k) * 58px)">Micawber's Formula</h1><div class="rule"></div>
@@ -223,7 +223,7 @@ G['g4-utah'] = (*L, ACC['g4'], 1.0, f"""
  <div class="col"><h2>1. Lawsuit</h2>A collector sues. Over 95% of these suits end in default judgment.</div>
  <div class="col"><h2>2. Summons</h2>The debtor is ordered to court to answer questions about assets.</div>
  <div class="col"><h2>3. Missed hearing</h2>Work, childcare, or no notice keeps them away.</div>
- <div class="col"><h2>4. Warrant</h2>In Utah, a bench warrant; bail is often $250–$500.</div>
+ <div class="col"><h2>4. Warrant</h2>In Utah, a bench warrant. Washington County bail: $250–$500.</div>
 </div>
 <div style="font-size:calc(var(--k) * 30px);margin-top:22px;text-align:center"><i>Micawber was "carried over to the King's Bench Prison." Today the walls are different.</i></div>
 {foot('Source: Bishop, "Do Debtors Prisons Still Exist?" (lecture, 27 Oct. 2026)')}""")

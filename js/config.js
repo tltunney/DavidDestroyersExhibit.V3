@@ -250,7 +250,7 @@ export const ROOMS = [
         prop: 'sewing',
         title: 'Little Dorrit\'s Needlework', subtitle: 'Little Dorrit, bk. 1, chs. 5, 7, 14',
         description: [
-          'Amy Dorrit was born in the Marshalsea. As a child she asks a milliner to teach her needlework, and as a young woman she "let herself out to do needlework" by the day, which is how she first enters the Clennam house (53; bk. 1, ch. 5).',
+          'Amy Dorrit was born in the Marshalsea. As a child she asks a milliner to teach her needlework, and as a young woman she "let herself out to do needlework" by the day, which is how she first enters the Clennam house (52; bk. 1, ch. 5).',
           'Debt does not stay with the debtor. Phiz\'s illustration, Little Dorrit\'s Party, shows Amy and the childlike Maggy locked out of the prison after the gates close, spending the night outside.',
           PHIZ,
         ],
@@ -387,9 +387,9 @@ export const ROOMS = [
         type: 'painting', wall: 'south', at: 4.3, width: 1.6, height: 1.13, image: img('g2-traddles'),
         title: 'Traddles Co-signs', subtitle: 'David Copperfield, ch. 34',
         description: [
-          'Traddles lends his name to one of Micawber\'s bills. When it goes unpaid, "the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand" (ch. 34), the first furniture of a couple saving to marry.',
+          'Traddles puts his name to two of Micawber\'s bills (ch. 36) and lodges in the Micawbers\' house. When creditors break up the household, "the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand" (ch. 34), the first furniture of a couple saving to marry.',
           'Goodwill without capital simply spreads the loss. Today a co-signer is liable for a loan the borrower cannot pay.',
-          'Source: Dickens, David Copperfield, chs. 27, 34. ' + GRAPHIC,
+          'Source: Dickens, David Copperfield, chs. 27, 34, 36. ' + GRAPHIC,
         ],
       },
       {
@@ -406,7 +406,7 @@ export const ROOMS = [
         type: 'painting', wall: 'west', at: 3.5, image: img('phiz-merdle-borrower'),
         title: 'Mr. Merdle a Borrower', subtitle: 'Little Dorrit, bk. 2, ch. 24',
         description: [
-          'Mr. Merdle is the great financier of Little Dorrit. He borrows on his name alone: society treats him with such awe that "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (614; bk. 2, ch. 16).',
+          'Mr. Merdle is the great financier of Little Dorrit. He raises money on his name alone: society treats him with such awe that "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (614; bk. 2, ch. 16).',
           'Phiz\'s title is a dark joke. The man trusted with the nation\'s savings is shown borrowing a tortoiseshell penknife from Fanny Dorrit. The next morning he is found dead, and it emerges that "Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (710; bk. 2, ch. 25).',
           'Source: Dickens, Little Dorrit, bk. 2, chs. 16, 24, 25. ' + PHIZ,
         ],
@@ -434,7 +434,7 @@ export const ROOMS = [
         title: 'Three Ways to Pay the Entry Price', subtitle: 'A backer, status, or debt',
         description: [
           'A backer: Betsey pays David\'s premium; Doyce and Meagles free Clennam. Today: parents, family savings, grants.',
-          'Status: Merdle borrows on his name alone. Today: credit scores, credentials, a co-signer\'s good name.',
+          'Status: Merdle raises money on his name alone. Today: credit scores, credentials, a co-signer\'s good name.',
           'Debt: Micawber\'s bills and I.O.U.s; William Dorrit\'s twenty-plus years in the Marshalsea. Today: student loans, credit cards, parents borrowing for a child.',
           'The price is the same. The terms are not. ' + GRAPHIC,
         ],
