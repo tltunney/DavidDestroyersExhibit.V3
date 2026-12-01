@@ -242,7 +242,7 @@ export const ROOMS = [
         description: [
           'After more than twenty years inside, William Dorrit becomes "the Father of the Marshalsea" (bk. 1, ch. 6), accepting small gifts from departing prisoners as tributes. In this scene he patronizes Old Nandy, a workhouse pensioner, while his family looks on.',
           'Debt has rewritten Dorrit\'s identity: his status inside the prison is all he has left to borrow against.',
-          'Source: Dickens, Little Dorrit 65; bk. 1, chs. 6, 31. ' + PHIZ,
+          'Source: Dickens, Little Dorrit, bk. 1, chs. 6, 31. ' + PHIZ,
         ],
       },
       {
@@ -251,7 +251,7 @@ export const ROOMS = [
         prop: 'sewing',
         title: 'Little Dorrit\'s Needlework', subtitle: 'Little Dorrit, bk. 1, chs. 5, 7, 14',
         description: [
-          'Amy Dorrit was born in the Marshalsea. As a child she asks a milliner to teach her needlework, and as a young woman she "let herself out to do needlework" by the day, which is how she first enters the Clennam house (52; bk. 1, ch. 5).',
+          'Amy Dorrit was born in the Marshalsea. As a child she asks a milliner to teach her needlework, and as a young woman she "let herself out to do needlework" by the day, which is how she first enters the Clennam house (bk. 1, ch. 5).',
           'Debt does not stay with the debtor. Phiz\'s illustration, Little Dorrit\'s Party, shows Amy and the childlike Maggy locked out of the prison after the gates close, spending the night outside.',
           PHIZ,
         ],
@@ -263,7 +263,7 @@ export const ROOMS = [
         title: 'Five Per Cent', subtitle: 'In both novels',
         description: [
           'When Betsey offers to "find the capital" for the Micawbers to emigrate, Micawber refuses a gift: "I could not receive it as a gift … but if a sufficient sum could be advanced, say at five per cent interest, per annum" (David Copperfield, ch. 52).',
-          'In Little Dorrit, the newly rich Tip Dorrit repays a small loan from Arthur Clennam "at the rate of five per cent. per annum" (424; bk. 1, ch. 36). In both books, a borrower insists on the dignity of a contract, but only once someone with money has made the contract possible.',
+          'In Little Dorrit, the newly rich Tip Dorrit repays a small loan from Arthur Clennam "at the rate of five per cent. per annum" (bk. 1, ch. 36). In both books, a borrower insists on the dignity of a contract, but only once someone with money has made the contract possible.',
           'Sources: Dickens, David Copperfield, ch. 52; Little Dorrit 424. ' + GRAPHIC,
         ],
       },
@@ -407,8 +407,8 @@ export const ROOMS = [
         type: 'painting', wall: 'west', at: 3.5, image: img('phiz-merdle-borrower'),
         title: 'Mr. Merdle a Borrower', subtitle: 'Little Dorrit, bk. 2, ch. 24',
         description: [
-          'Mr. Merdle is the great financier of Little Dorrit. He raises money on his name alone: society treats him with such awe that "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (614; bk. 2, ch. 16).',
-          'Phiz\'s title is a dark joke. The man trusted with the nation\'s savings is shown borrowing a tortoiseshell penknife from Fanny Dorrit. The next morning he is found dead, and it emerges that "Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (710; bk. 2, ch. 25).',
+          'Mr. Merdle is the great financier of Little Dorrit. He raises money on his name alone: society treats him with such awe that "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (bk. 2, ch. 16).',
+          'Phiz\'s title is a dark joke. The man trusted with the nation\'s savings is shown borrowing a tortoiseshell penknife from Fanny Dorrit. The next morning he is found dead, and it emerges that "Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (bk. 2, ch. 25).',
           'Source: Dickens, Little Dorrit, bk. 2, chs. 16, 24, 25. ' + PHIZ,
         ],
       },
@@ -445,7 +445,7 @@ export const ROOMS = [
         prop: 'tophat',
         title: 'His Shadow', subtitle: 'Little Dorrit, bk. 2, ch. 16',
         description: [
-          'When Merdle visits Mr. Dorrit, "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (614; bk. 2, ch. 16). Dickens compares them to the sick laid in the path of an apostle.',
+          'When Merdle visits Mr. Dorrit, "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (bk. 2, ch. 16). Dickens compares them to the sick laid in the path of an apostle.',
           'This is status working as collateral. Investors of every class hand Merdle their savings because his reputation seems like security enough.',
           'Source: Dickens, Little Dorrit 614. ' + GRAPHIC,
         ],
@@ -503,8 +503,8 @@ export const ROOMS = [
         type: 'painting', wall: 'east', at: -4, width: 1.6, height: 2.2, image: img('phiz-chivery-tea-table'),
         title: 'At Mr. John Chivery\'s Tea-Table', subtitle: 'Little Dorrit, bk. 2, ch. 27',
         description: [
-          'Arthur Clennam, a hardworking partner in a small engineering firm, put the firm\'s money into Merdle\'s ventures. When Merdle collapses he cries, "I have ruined Doyce!" (711; bk. 2, ch. 26), and soon he is a prisoner in the Marshalsea himself (718).',
-          'His way out follows the same pattern as everyone else\'s: he is freed only after his partner Doyce, now prospering abroad, returns with Mr. Meagles to set his affairs right (823; bk. 2, ch. 34).',
+          'Arthur Clennam, a hardworking partner in a small engineering firm, put the firm\'s money into Merdle\'s ventures. When Merdle collapses he cries, "I have ruined Doyce!" (bk. 2, ch. 26), and soon he is a prisoner in the Marshalsea himself (718).',
+          'His way out follows the same pattern as everyone else\'s: he is freed only after his partner Doyce, now prospering abroad, returns with Mr. Meagles to set his affairs right (bk. 2, ch. 34).',
           'Source: Dickens, Little Dorrit, bk. 2, chs. 26, 27, 34. ' + PHIZ,
         ],
       },
@@ -512,7 +512,7 @@ export const ROOMS = [
         type: 'painting', wall: 'east', at: 3.5, width: 1.6, height: 2.2, image: img('g3-forgery'),
         title: 'Mr. Merdle\'s Complaint', subtitle: 'Little Dorrit, bk. 2, ch. 25',
         description: [
-          'For much of the novel, society wonders what illness troubles the great Mr. Merdle. After his suicide the answer arrives: "the late Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (710; bk. 2, ch. 25).',
+          'For much of the novel, society wonders what illness troubles the great Mr. Merdle. After his suicide the answer arrives: "the late Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (bk. 2, ch. 25).',
           'Credit built on status alone can stretch a long way, but when it fails the losses fall on people with no cushion of their own.',
           'Source: Dickens, Little Dorrit 710. ' + GRAPHIC,
         ],
@@ -522,7 +522,7 @@ export const ROOMS = [
         title: 'The Marshalsea Becomes an Orphan', subtitle: 'Little Dorrit, bk. 1, ch. 36',
         description: [
           'After more than twenty years, William Dorrit leaves the Marshalsea, not because he paid his way out but because an unclaimed inheritance was traced to him.',
-          'Dickens\'s irony is pointed. In his farewell reply to the other prisoners, Dorrit "exhorted them to follow his example," and the prisoners would gladly have done so "in so far as coming into a great property was concerned" (425; bk. 1, ch. 36). His "example" is the same kind of rescue that freed John Dickens in 1824.',
+          'Dickens\'s irony is pointed. In his farewell reply to the other prisoners, Dorrit "exhorted them to follow his example," and the prisoners would gladly have done so "in so far as coming into a great property was concerned" (bk. 1, ch. 36). His "example" is the same kind of rescue that freed John Dickens in 1824.',
           'Source: Dickens, Little Dorrit 425. ' + PHIZ,
         ],
       },
