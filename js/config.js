@@ -87,12 +87,13 @@ const passage = (text) => (SHOW_PASSAGES ? text : '');
 
 // Full thesis, shown in the Rotunda (same thesis as the team essay).
 const THESIS =
-  'In David Copperfield and Little Dorrit, as today, adulthood comes with an entry price that almost no one can pay up front alone. ' +
-  'People pay it with family backing, with status that lenders and institutions accept in place of cash, or with debt, and backing and ' +
-  'status set the terms of that debt. David, backed by Betsey, starts from a position where mistakes are recoverable. Micawber and ' +
-  'William Dorrit borrow with nothing behind them, so one default means the debtors\' prison, and Merdle shows how far status alone can ' +
-  'stretch credit before it collapses onto everyone else. Debt works much the same way now: family wealth and socioeconomic standing ' +
-  'decide who borrows at the lowest risk and who cannot recover from a single setback. The same mistake costs people very different amounts.';
+  'Dickens shows debt to be an equal contract with unequal consequences: the same setback costs people very different amounts, ' +
+  'depending on who stands behind them. Starting adult life (a profession, a business, a household) carries an up-front price ' +
+  'that almost no one can pay alone, so people pay with family money, with a good name that others will trust, or with debt. ' +
+  'Backing makes failure survivable: David weathers the apparent loss of his aunt\'s fortune. Debt without backing makes failure ' +
+  'ruinous: Micawber, William Dorrit, and Arthur Clennam all land in debtors\' prisons, and none gets free through his own effort. ' +
+  'A good name, as Merdle shows, can attract enormous credit but catches no one when it fails. Today\'s student-loan system follows ' +
+  'the same pattern: family wealth and standing shape who borrows at all, who keeps up with payments, and who cannot recover from a single setback.';
 
 const PITCH = 'Debt doesn\'t decide who succeeds. It decides what trying costs, how you have to pay, and what failing takes from you.';
 
@@ -204,7 +205,7 @@ export const ROOMS = [
         facing: 'south', spotlight: true, rope: true,
         title: 'David Copperfield', subtitle: 'Narrator and hero of Charles Dickens\'s David Copperfield (1849–50)',
         description: [
-          'Dickens called David his "favourite child" (1867 Preface). In this museum David stands for the backed borrower: a young man whose mistakes can be undone because someone stands behind him.',
+          'Dickens called David Copperfield, of all his books, his "favourite child" (1867 Preface). In this museum its hero stands for the backed borrower: a young man whose mistakes can be undone because someone stands behind him.',
           'When David needs £1,000 to enter a profession, his aunt Betsey pays it outright (ch. 23). When she appears to lose her fortune (ch. 34), he works harder, but on top of the education, profession and connections her money has already bought.',
           'As you walk the galleries, ask: would David\'s story have ended the same way if he had been Micawber, or William Dorrit?',
           'Statue made for this exhibit; the face is "Infinite, 3D Head Scan" by Lee Perry-Smith (CC BY 3.0).',
@@ -378,7 +379,7 @@ export const ROOMS = [
         text:
           passage(
             'The route open to you, and what each one costs.\n\n' +
-            '• A backer pays (Betsey, Doyce; parents today)\n• Status stands in for cash (Merdle\'s name; a credit score)\n' +
+            '• A backer pays (Betsey, Doyce; parents today)\n• A good name stands in for cash (Merdle\'s status; a credit score)\n' +
             '• Borrow (Micawber\'s I.O.U.s; student loans)\n• Borrow on someone else\'s name (Traddles; a co-signer)\n\n' +
             'Same price, different terms.',
           ),
@@ -521,7 +522,7 @@ export const ROOMS = [
         title: 'The Marshalsea Becomes an Orphan', subtitle: 'Little Dorrit, bk. 1, ch. 36',
         description: [
           'After more than twenty years, William Dorrit leaves the Marshalsea, not because he paid his way out but because an unclaimed inheritance was traced to him.',
-          'Dickens\'s irony is pointed. On his way out Dorrit "exhorted them to follow his example," and the prisoners would gladly have done so "in so far as coming into a great property was concerned" (425; bk. 1, ch. 36). His "example" is the same kind of rescue that freed John Dickens in 1824.',
+          'Dickens\'s irony is pointed. In his farewell reply to the other prisoners, Dorrit "exhorted them to follow his example," and the prisoners would gladly have done so "in so far as coming into a great property was concerned" (425; bk. 1, ch. 36). His "example" is the same kind of rescue that freed John Dickens in 1824.',
           'Source: Dickens, Little Dorrit 425. ' + PHIZ,
         ],
       },
