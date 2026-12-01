@@ -85,15 +85,19 @@ export const MUSEUM = {
 const SHOW_PASSAGES = true;
 const passage = (text) => (SHOW_PASSAGES ? text : '');
 
-// Full thesis, shown in the Rotunda (same thesis as the team essay).
+// Full thesis, shown in the Rotunda: word for word the thesis of the team essay (David_Destroyers_Final_Essay_Master).
 const THESIS =
-  'Dickens shows debt to be an equal contract with unequal consequences: the same setback costs people very different amounts, ' +
-  'depending on who stands behind them. Starting adult life (a profession, a business, a household) carries an up-front price ' +
-  'that almost no one can pay alone, so people pay with family money, with a good name that others will trust, or with debt. ' +
-  'Backing makes failure survivable: David weathers the apparent loss of his aunt\'s fortune. Debt without backing makes failure ' +
-  'ruinous: Micawber, William Dorrit, and Arthur Clennam all land in debtors\' prisons, and none gets free through his own effort. ' +
-  'A good name, as Merdle shows, can attract enormous credit but catches no one when it fails. Today\'s student-loan system follows ' +
-  'the same pattern: family wealth and standing shape who borrows at all, who keeps up with payments, and who cannot recover from a single setback.';
+  'Dickens illustrates that debt is a level playing field but results in highly unequal outcomes. Although the initial ' +
+  'adverse event is the same for all, the extent to which people are affected differs greatly according to the nature of ' +
+  'their support. Within both David Copperfield and Little Dorrit, establishing an adult self – through a profession, ' +
+  'business and/or home – requires significant funds, and for almost nobody is this wholly self-funded. As such, people use ' +
+  'familial funds, good social reputation or borrowing to finance their establishment. Support enables an individual to ' +
+  'recover from adverse events. For example, David is able to overcome what appears to be a loss of his aunt’s wealth. ' +
+  'Conversely, lacking support, debt leads to severe negative effects. Micawber, William Dorrit and Arthur Clennam are all ' +
+  'incarcerated in debtors’ prisons. None is able to recover through their own endeavours. Whilst a good social reputation ' +
+  'can generate substantial credit (as illustrated by Merdle), it provides no support if this is lost. Today’s student loan ' +
+  'provision mirrors this. Family affluence and social status are key determinants of who borrows, their ability to ' +
+  'continue repayment and also their capacity to recover from adverse events.';
 
 const PITCH = 'Debt doesn\'t decide who succeeds. It decides what trying costs, how you have to pay, and what failing takes from you.';
 
@@ -264,7 +268,7 @@ export const ROOMS = [
         description: [
           'When Betsey offers to "find the capital" for the Micawbers to emigrate, Micawber refuses a gift: "I could not receive it as a gift … but if a sufficient sum could be advanced, say at five per cent interest, per annum" (David Copperfield, ch. 52).',
           'In Little Dorrit, the newly rich Tip Dorrit repays a small loan from Arthur Clennam "at the rate of five per cent. per annum" (bk. 1, ch. 36). In both books, a borrower insists on the dignity of a contract, but only once someone with money has made the contract possible.',
-          'Sources: Dickens, David Copperfield, ch. 52; Little Dorrit 424. ' + GRAPHIC,
+          'Sources: Dickens, David Copperfield, ch. 52; Little Dorrit, bk. 1, ch. 36. ' + GRAPHIC,
         ],
       },
     ],
@@ -328,7 +332,7 @@ export const ROOMS = [
         type: 'painting', wall: 'east', at: -4, image: img('g1-cambridge'),
         title: 'The Entry Price He Never Got', subtitle: 'Forster, Life of Charles Dickens',
         description: [
-          'Writing about the blacking warehouse years later, Dickens said his parents were entirely content with the arrangement: "They could hardly have been more so, if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge."',
+          'Writing about the blacking warehouse years later, Dickens said his parents were entirely content with the arrangement: "They could hardly have been more so if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge."',
           'The bitterness is about the price of entry. Other boys were being prepared for a profession; Charles was sent to work because his family had nothing left to invest in him.',
           'Source: Forster, The Life of Charles Dickens, vol. 1, ch. 2. ' + GRAPHIC,
         ],
@@ -447,7 +451,7 @@ export const ROOMS = [
         description: [
           'When Merdle visits Mr. Dorrit, "people were already posted on the lower stairs, that his shadow might fall upon them when he came down" (bk. 2, ch. 16). Dickens compares them to the sick laid in the path of an apostle.',
           'This is status working as collateral. Investors of every class hand Merdle their savings because his reputation seems like security enough.',
-          'Source: Dickens, Little Dorrit 614. ' + GRAPHIC,
+          'Source: Dickens, Little Dorrit, bk. 2, ch. 16. ' + GRAPHIC,
         ],
       },
     ],
@@ -503,7 +507,7 @@ export const ROOMS = [
         type: 'painting', wall: 'east', at: -4, width: 1.6, height: 2.2, image: img('phiz-chivery-tea-table'),
         title: 'At Mr. John Chivery\'s Tea-Table', subtitle: 'Little Dorrit, bk. 2, ch. 27',
         description: [
-          'Arthur Clennam, a hardworking partner in a small engineering firm, put the firm\'s money into Merdle\'s ventures. When Merdle collapses he cries, "I have ruined Doyce!" (bk. 2, ch. 26), and soon he is a prisoner in the Marshalsea himself (718).',
+          'Arthur Clennam, a hardworking partner in a small engineering firm, put the firm\'s money into Merdle\'s ventures. When Merdle collapses he cries, "I have ruined Doyce!" (bk. 2, ch. 26), and soon he is a prisoner in the Marshalsea himself (bk. 2, ch. 26).',
           'His way out follows the same pattern as everyone else\'s: he is freed only after his partner Doyce, now prospering abroad, returns with Mr. Meagles to set his affairs right (bk. 2, ch. 34).',
           'Source: Dickens, Little Dorrit, bk. 2, chs. 26, 27, 34. ' + PHIZ,
         ],
@@ -514,7 +518,7 @@ export const ROOMS = [
         description: [
           'For much of the novel, society wonders what illness troubles the great Mr. Merdle. After his suicide the answer arrives: "the late Mr. Merdle\'s complaint had been, simply, Forgery and Robbery" (bk. 2, ch. 25).',
           'Credit built on status alone can stretch a long way, but when it fails the losses fall on people with no cushion of their own.',
-          'Source: Dickens, Little Dorrit 710. ' + GRAPHIC,
+          'Source: Dickens, Little Dorrit, bk. 2, ch. 25. ' + GRAPHIC,
         ],
       },
       {
@@ -523,7 +527,7 @@ export const ROOMS = [
         description: [
           'After more than twenty years, William Dorrit leaves the Marshalsea, not because he paid his way out but because an unclaimed inheritance was traced to him.',
           'Dickens\'s irony is pointed. In his farewell reply to the other prisoners, Dorrit "exhorted them to follow his example," and the prisoners would gladly have done so "in so far as coming into a great property was concerned" (bk. 1, ch. 36). His "example" is the same kind of rescue that freed John Dickens in 1824.',
-          'Source: Dickens, Little Dorrit 425. ' + PHIZ,
+          'Source: Dickens, Little Dorrit, bk. 1, ch. 36. ' + PHIZ,
         ],
       },
       {

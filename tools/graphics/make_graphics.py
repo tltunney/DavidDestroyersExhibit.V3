@@ -3,6 +3,7 @@
 Usage:  pip install playwright && playwright install chromium
         python3 tools/graphics/make_graphics.py
 Edit the text in the G dictionary below, run this, and the images in assets/images/ are replaced.
+Pass image names to rebuild only those, e.g. python3 make_graphics.py g3-forgery case-shadow
 Uses the Cardo and Crimson Text fonts if installed (falls back to any serif).
 """
 import asyncio, os
@@ -104,7 +105,7 @@ G['g1-premium'] = (*N, ACC['g1'], 1.0, f"""
 {foot('Source: Dickens, David Copperfield, chs. 23, 35')}""")
 
 G['g1-cambridge'] = (*L, ACC['g1'], 1.0, quote_card('Gallery 1 · Dickens at twelve', 'The Entry Price He Never Got',
-    'They could hardly have been more so, if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge.',
+    'They could hardly have been more so if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge.',
     '— Charles Dickens on his parents\' contentment while he worked in the blacking warehouse, quoted in Forster\'s <i>Life of Charles Dickens</i> (1872)',
     'Source: Forster, Life of Charles Dickens, vol. 1, ch. 2', qs=50))
 
@@ -150,7 +151,7 @@ G['case-five-per-cent'] = (*C, ACC['rot'], 1.0, f"""
 <div class="quote" style="--qs:36px">I could not receive it as a gift … but if a sufficient sum could be advanced, say at five per cent interest, per annum …</div>
 <div class="attr" style="font-size:calc(var(--k) * 26px)">— Micawber, refusing Betsey's gift, <i>David Copperfield</i>, ch. 52</div>
 <div class="today" style="font-size:calc(var(--k) * 26px)"><b>Little Dorrit</b>Newly rich, Tip Dorrit repays Clennam "at the rate of five per cent. per annum" (bk. 1, ch. 36).</div>
-{foot('Sources: Dickens, David Copperfield; Little Dorrit 424')}""")
+{foot('Sources: Dickens, David Copperfield, ch. 52; Little Dorrit, bk. 1, ch. 36')}""")
 
 G['case-betsey-consols'] = (*C, ACC['g1'], 1.0, f"""
 <div class="kicker">David Copperfield, ch. 54</div><h1 style="font-size:calc(var(--k) * 56px)">Betsey's "Ruin"</h1><div class="rule"></div>
@@ -166,7 +167,7 @@ G['case-betsey-consols'] = (*C, ACC['g1'], 1.0, f"""
 
 G['case-shadow'] = (*C, ACC['g2'], 1.0, quote_card('Little Dorrit, bk. 2, ch. 16', None,
     '… people were already posted on the lower stairs, that his shadow might fall upon them when he came down.',
-    '— on Mr. Merdle, the great financier', 'Source: Dickens, Little Dorrit 614', qs=46))
+    '— on Mr. Merdle, the great financier', 'Source: Dickens, Little Dorrit, bk. 2, ch. 16', qs=46))
 
 G['g3-arrested'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · No one to call on', 'Micawber Is Arrested',
     'At last Mr. Micawber\'s difficulties came to a crisis, and he was arrested early one morning, and carried over to the King\'s Bench Prison in the Borough.',
@@ -175,7 +176,7 @@ G['g3-arrested'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · No one to call 
 
 G['g3-forgery'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · When status fails', 'Mr. Merdle\'s Complaint',
     '… the late Mr. Merdle\'s complaint had been, simply, Forgery and Robbery.',
-    '— <i>Little Dorrit</i>, bk. 2, ch. 25 (p. 710)', 'Source: Dickens, Little Dorrit 710',
+    '— <i>Little Dorrit</i>, bk. 2, ch. 25', 'Source: Dickens, Little Dorrit, bk. 2, ch. 25',
     today='Merdle\'s name was the collateral. When it failed, the losses fell on investors like Arthur Clennam, who landed in the Marshalsea.', qs=58))
 
 G['case-who-caught-them'] = (*C, ACC['g3'], 1.0, f"""
@@ -237,12 +238,17 @@ G['case-families-28'] = (*C, ACC['g4'], 1.0, f"""
 {foot('Source: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025')}""")
 
 
+ONLY = set(__import__('sys').argv[1:])  # optional: image names to rebuild; none = all
+
+
 async def main():
     async with async_playwright() as p:
         chrome = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
         browser = await p.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
         pg = await browser.new_page()
         for name, (w, h, acc, k, body) in G.items():
+            if ONLY and name not in ONLY:
+                continue
             k = K.get(name, 1.62 if w >= 1600 else (1.5 if w == 1100 else 1.45))
             await pg.set_viewport_size({'width': w, 'height': h})
             await pg.set_content(page(w, h, acc, body, k), wait_until='load')
