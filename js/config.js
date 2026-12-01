@@ -85,19 +85,19 @@ export const MUSEUM = {
 const SHOW_PASSAGES = true;
 const passage = (text) => (SHOW_PASSAGES ? text : '');
 
-// Full thesis, shown in the Rotunda: word for word the thesis of the team essay (David_Destroyers_Final_Essay_Master).
+// Full thesis, shown in the Rotunda: word for word the thesis of the team essay (David_Destroyers_Final_Essay_Masterv3).
 const THESIS =
   'Dickens illustrates that debt is a level playing field but results in highly unequal outcomes. Although the initial ' +
   'adverse event is the same for all, the extent to which people are affected differs greatly according to the nature of ' +
-  'their support. Within both David Copperfield and Little Dorrit, establishing an adult self – through a profession, ' +
-  'business and/or home – requires significant funds, and for almost nobody is this wholly self-funded. As such, people use ' +
-  'familial funds, good social reputation or borrowing to finance their establishment. Support enables an individual to ' +
-  'recover from adverse events. For example, David is able to overcome what appears to be a loss of his aunt’s wealth. ' +
-  'Conversely, lacking support, debt leads to severe negative effects. Micawber, William Dorrit and Arthur Clennam are all ' +
-  'incarcerated in debtors’ prisons. None is able to recover through their own endeavours. Whilst a good social reputation ' +
-  'can generate substantial credit (as illustrated by Merdle), it provides no support if this is lost. Today’s student loan ' +
-  'provision mirrors this. Family affluence and social status are key determinants of who borrows, their ability to ' +
-  'continue repayment and also their capacity to recover from adverse events.';
+  'their support. Within both David Copperfield and Little Dorrit, establishing self as an adult requires significant ' +
+  'funds, and for almost nobody is this wholly self-funded. As such, people use familial funds, good social reputation or ' +
+  'borrowing to finance their establishment. Support enables an individual to recover from adverse events. For example, ' +
+  'David is able to overcome what appears to be a loss of his aunt’s wealth. Conversely, lacking support, debt leads to ' +
+  'severe negative effects. Micawber, William Dorrit and Arthur Clennam are all incarcerated in debtors’ prisons. None is ' +
+  'able to recover through their own endeavors. Whilst a good social reputation can generate substantial credit (as ' +
+  'illustrated by Merdle), it provides no support if this is lost. Today’s student loan provision mirrors this. Family ' +
+  'affluence and social status are key determinants of who borrows, their ability to continue repayment and also their ' +
+  'capacity to recover from adverse events.';
 
 const PITCH = 'Debt doesn\'t decide who succeeds. It decides what trying costs, how you have to pay, and what failing takes from you.';
 
