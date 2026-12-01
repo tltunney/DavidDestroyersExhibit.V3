@@ -13,11 +13,12 @@ import { MAT, displayMaterial, setMap, fitPhoto, addWallLighting, decal, GLOW_TE
 import { artTexture, emptySlotTexture, labelTexture, textPanelTexture, plaqueTexture, posterTexture } from './art.js';
 import { piece, rodBetween } from './util.js';
 import { buildProp } from './props.js';
+import { buildDoors } from './doors.js';
 
 const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
 export function buildExhibit(room, ex) {
-  const builders = { painting: buildPainting, panel: buildPanel, pedestal: buildPedestal, case: buildCase, poster: buildPoster, door: buildFakeDoor };
+  const builders = { painting: buildPainting, panel: buildPanel, pedestal: buildPedestal, case: buildCase, poster: buildPoster, door: buildFakeDoor, doors: buildDoors };
   if (builders[ex.type]) builders[ex.type](room, ex);
   else console.warn(`Unknown exhibit type "${ex.type}" in room "${room.id}"`);
 }

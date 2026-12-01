@@ -58,7 +58,7 @@ export function setMap(material, tex) {
 export function fitPhoto(url, aspect, bg, onReady) {
   const img = new Image();
   img.onload = () => {
-    const W = aspect >= 1 ? 1536 : Math.round(1536 * aspect);
+    const W = aspect >= 1.6 ? 2048 : aspect >= 1 ? 1536 : Math.round(1536 * aspect); // wide wall graphics get more pixels
     const H = Math.round(W / aspect);
     onReady(
       canvasTexture(W, H, (ctx) => {

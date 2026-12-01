@@ -27,19 +27,22 @@ modern data on student debt and emergency savings:
 
 | Room | What's in it |
 | --- | --- |
-| Lobby | The pitch, the team, Dickens's own family debt (1824), and Phiz's *Little Dorrit Leaving the Marshalsea* |
-| Rotunda | The statue, the thesis, and cases holding Micawber's ledger, the Marshalsea key, Amy Dorrit's needlework and Micawber's sovereigns |
+| Lobby | The pitch, the team, Dickens's own family debt (1824), Phiz's *Little Dorrit Leaving the Marshalsea*, and double doors to the Rotunda that open with E, a click or a tap |
+| Rotunda | The statue, the thesis as a diagram (click it for the full text), and cases holding a model of the Marshalsea, the Marshalsea key, a ledger ("Equal on Paper") and Micawber's sovereigns |
 | 1. The Price Up Front | *I Make Myself Known to My Aunt*, *The Momentous Interview*, *My Aunt Astonishes Me*, Betsey's £1,000 premium, Dickens at twelve, the middle-income squeeze, and Betsey's fortune in a case |
 | 2. Ways to Pay | Three ways to pay, *The Emigrants*, *Somebody Turns Up*, *Mr. Micawber Delivers Some Valedictory Remarks*, *Mr. Merdle a Borrower*, Traddles co-signs, and Merdle's top hat in a case |
 | 3. What Failure Takes | *The Marshalsea Becomes an Orphan*, *Little Mother*, Micawber's arrest, Clennam in prison, Merdle's "complaint", Heep among *Two Interesting Penitents*, and a tipped balance: who caught them? |
-| 4. Same Price, Different Weight | Federal Reserve 2025 data on savings, student-loan repayment and the $400 emergency; the Wisconsin grant experiment; Utah's debt-to-jail pipeline; a graduation cap on a stack of bills |
+| 4. Same Price, Different Weight | Federal Reserve 2025 data on savings, student-loan repayment and the $400 emergency; the Wisconsin grant experiment; a night in jail over debt in Utah; a graduation cap on a stack of bills |
 
 The glass cases hold small objects modeled in code (`js/props.js`): choose one with `prop: 'ledger'` on a case
-in `js/config.js` (also `key`, `sewing`, `coins`, `fortune`, `tophat`, `scales`, `mortarboard`). The case's photo
+in `js/config.js` (also `key`, `sewing`, `coins`, `fortune`, `tophat`, `scales`, `mortarboard`, `marshalsea`). The case's photo
 then shows only in the pop-up that opens when you click it.
 
+Every fact, figure and quotation matches the team essay, "What Trying Costs: Dickens and the Price of Entry"
+(final version, 30 Nov. 2026). Wall text is a line or two; clicking shows a few sentences and the sources.
+
 Exhibit images are in `assets/images/`. To change a placard or chart's wording, edit `tools/graphics/make_graphics.py`
-and run it (it needs Python with Playwright); exhibit descriptions live in `js/config.js`.
+and run it (it needs Python with Playwright, and the Cardo and Crimson Text fonts); exhibit descriptions live in `js/config.js`.
 
 ## Running it
 
@@ -151,7 +154,7 @@ js/materials.js   shared materials                 js/ao.js        baked soft sh
 js/reflections.js room reflections                 js/batching.js  merges meshes for speed
 js/player.js      walking, jumping, collisions     js/ui.js        menus, HUD, keyboard, touch
 js/music.js       ambient music                    js/admin.js     admin mode (edit and publish)
-js/props.js       small models in the display cases
+js/props.js       small models in the display cases js/doors.js     the doors that open
 content/          text and photos saved from admin mode
 assets/           the statue model and photo textures
 tools/            release.mjs (run before publishing code) and the statue builder

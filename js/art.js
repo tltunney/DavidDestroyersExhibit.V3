@@ -75,7 +75,7 @@ export function textPanelTexture(title, text, widthMeters, aspect, accent, photo
       return;
     }
     const bottom = H - 56 * k;
-    let size = 40 * k;
+    let size = 58 * k; // short wall text reads large; longer text shrinks to fit
     let lines;
     for (; size > 14 * k; size -= 2 * k) {
       ctx.font = `${size}px ${FONT}`;
@@ -184,7 +184,7 @@ export const CLOCK_FACE = canvasTexture(256, 256, (ctx, w, h) => {
   }
 });
 
-// Framed exhibition posters: the show's poster, or Mr. Micawber's famous rule on debt.
+// Framed exhibition posters: the show's poster, or Betsey's answer to Micawber's debts.
 export function posterTexture(design) {
   return canvasTexture(640, 912, (ctx, w, h) => {
     ctx.textAlign = 'center';
@@ -199,18 +199,18 @@ export function posterTexture(design) {
       ctx.font = `bold 150px ${SERIF}`;
       ctx.fillText('“', w / 2, 210);
       ctx.fillStyle = '#efe6d2';
-      ctx.font = `italic 36px ${SERIF}`;
-      const quote = 'Annual income twenty pounds, annual expenditure nineteen nineteen and six, result happiness. Annual income twenty pounds, annual expenditure twenty pounds ought and six, result misery.';
+      ctx.font = `italic 58px ${SERIF}`;
+      const quote = 'He must be constantly set free again.';
       const lines = wrapText(ctx, quote, w - 130);
-      lines.forEach((line, i) => ctx.fillText(line, w / 2, 260 + i * 50));
-      const y = 260 + lines.length * 50 + 40;
+      lines.forEach((line, i) => ctx.fillText(line, w / 2, 290 + i * 74));
+      const y = 290 + lines.length * 74 + 30;
       ctx.fillStyle = '#c9a24a';
       ctx.fillRect(w / 2 - 60, y, 120, 3);
       ctx.font = `600 30px ${SERIF}`;
-      ctx.fillText('MR. MICAWBER', w / 2, y + 60);
+      ctx.fillText('MISS BETSEY TROTWOOD', w / 2, y + 60);
       ctx.font = `italic 26px ${SERIF}`;
       ctx.fillStyle = '#d9cfb8';
-      ctx.fillText('David Copperfield, Chapter 12', w / 2, y + 100);
+      ctx.fillText('David Copperfield, Chapter 54', w / 2, y + 100);
       return;
     }
     ctx.fillStyle = '#efe6d2';
@@ -251,7 +251,7 @@ export function posterTexture(design) {
     ctx.fillText('£', w / 2, cy + 28);
     ctx.fillStyle = '#6e1b21';
     ctx.font = `italic 32px ${SERIF}`;
-    wrapText(ctx, 'Debt and its price in Charles Dickens’s David Copperfield', w - 120).forEach((line, i) => ctx.fillText(line, w / 2, 765 + i * 42));
+    wrapText(ctx, 'Dickens and the price of entry, in David Copperfield and Little Dorrit', w - 120).forEach((line, i) => ctx.fillText(line, w / 2, 765 + i * 42));
     ctx.fillStyle = '#1d1a17';
     ctx.font = `600 22px ${FONT}`;
     ctx.fillText('THE ROTUNDA  →  GALLERIES 1–4', w / 2, h - 50);

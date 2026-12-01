@@ -1,5 +1,5 @@
 {
-  "version": "20261201.034526",
+  "version": "20261201.180155",
   "modules": [
     "admin.js",
     "ao.js",
@@ -7,6 +7,7 @@
     "art.js",
     "batching.js",
     "config.js",
+    "doors.js",
     "engine.js",
     "exhibits.js",
     "furniture.js",

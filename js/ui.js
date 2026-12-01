@@ -2,7 +2,7 @@
 // label and minimap, music and graphics settings, admin mode, keyboard and touch controls.
 import * as THREE from 'three';
 import { MUSEUM, ROOMS } from './config.js';
-import { renderer, camera, SMALL_SCREEN, BUILT_IN_GRAPHICS } from './engine.js';
+import { renderer, camera, SMALL_SCREEN } from './engine.js';
 import { VISIT_ROOMS, outline, roomAt } from './world.js';
 import { controls, state, isPlaying, keys, joystick, jump, teleportTo, exhibitAt } from './player.js';
 import { AmbientMusic } from './music.js';
@@ -20,7 +20,6 @@ const ui = {
   panel: $('info-panel'),
   musicBtn: $('music-btn'),
   musicHud: $('music-hud'),
-  qualityBtn: $('quality-btn'),
   joystick: $('joystick'),
   knob: $('joystick-knob'),
 };
@@ -44,31 +43,6 @@ ui.musicBtn.addEventListener('click', toggleMusic);
 ui.musicHud.addEventListener('click', toggleMusic);
 document.addEventListener('visibilitychange', () => music.setVisible(!document.hidden));
 
-// ---------------------------------------------------------------- graphics quality
-// "high" adds soft contact shadows and glow. Phones, tablets and computers with built-in
-// (integrated) graphics start on "standard"; app.js also steps down on its own if frames are slow.
-let quality = SMALL_SCREEN || BUILT_IN_GRAPHICS ? 'standard' : 'high';
-try {
-  quality = localStorage.getItem('museum-graphics') ?? quality; // only a choice made in the menu is saved
-} catch {}
-let onQuality = () => {};
-export const getQuality = () => quality;
-export function onQualityChange(fn) {
-  onQuality = fn;
-  fn(quality);
-}
-export function setQuality(q, { auto = false } = {}) {
-  quality = q;
-  if (!auto) {
-    try {
-      localStorage.setItem('museum-graphics', q);
-    } catch {}
-  }
-  ui.qualityBtn.textContent = q === 'high' ? 'Graphics: high' : auto ? 'Graphics: standard (lowered to keep it smooth)' : 'Graphics: standard (faster)';
-  onQuality(q);
-}
-setQuality(quality, { auto: true });
-ui.qualityBtn.addEventListener('click', () => setQuality(quality === 'high' ? 'standard' : 'high'));
 
 // ---------------------------------------------------------------- start / pause
 if (SMALL_SCREEN) {
@@ -155,6 +129,12 @@ function resume() {
 }
 
 function openExhibit(exhibit, room) {
+  if (exhibit.use) {
+    // something to operate (the doors), not to read about
+    exhibit.use();
+    promptFor = null; // so the prompt switches between "Open" and "Close"
+    return;
+  }
   pauseForDialog();
   if (admin.active && exhibit.id) return admin.edit(exhibit, room, resume);
   $('info-room').textContent = room.name;
@@ -189,13 +169,14 @@ function updateFocus() {
   if (focused === promptFor) return;
   promptFor = focused;
   if (!focused) return ui.prompt.classList.add('hidden');
-  const title = focused.userData.exhibit.title || 'Exhibit coming soon';
+  const { title, verb } = focused.userData.exhibit;
+  const label = verb ? `${verb} ${title}` : `View: ${title || 'Exhibit coming soon'}`;
   ui.prompt.replaceChildren();
-  if (state.mode === 'touch') ui.prompt.append(`Tap to view: ${title}`);
+  if (state.mode === 'touch') ui.prompt.append(`Tap to ${label.replace('View: ', 'view: ').replace(/^Open|^Close/, (v) => v.toLowerCase())}`);
   else {
     const kbd = document.createElement('kbd');
     kbd.textContent = 'E';
-    ui.prompt.append(kbd, ` View: ${title}`);
+    ui.prompt.append(kbd, ` ${label}`);
   }
   ui.prompt.classList.remove('hidden');
 }

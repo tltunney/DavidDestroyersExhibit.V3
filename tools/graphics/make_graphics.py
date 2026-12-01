@@ -58,8 +58,8 @@ def page(w, h, acc, body, k=1.0):
 def foot(source):
     return f'<div class="foot"><span>{source}</span><span>{CREDIT}</span></div>'
 
-def quote_card(kicker, title, quote, attr, source, today=None, qs=52):
-    t = f'<div class="today"><b>Today</b>{today}</div>' if today else ''
+def quote_card(kicker, title, quote, attr, source, today=None, qs=52, label='Today'):
+    t = f'<div class="today"><b>{label}</b>{today}</div>' if today else ''
     head = f'<div class="kicker">{kicker}</div><h1>{title}</h1><div class="rule"></div>' if title else f'<div class="kicker">{kicker}</div><div style="height:46px"></div>'
     return f'{head}<div class="quote" style="--qs:{qs}px">{quote}</div><div class="attr">{attr}</div>{t}{foot(source)}'
 
@@ -78,26 +78,60 @@ C = (1400, 980)    # display-case cards, 1.43:1
 P = (1100, 1512)   # portrait frames, 0.727:1
 
 G = {}
-K = {'g1-premium': 1.5, 'g1-no-refunds': 1.45, 'g1-squeeze': 1.4, 'g2-three-ways': 1.18, 'g2-ious': 1.5, 'g4-utah': 1.5}  # per-graphic text scale overrides
+K = {'g1-premium': 1.5, 'g1-squeeze': 1.4, 'g2-three-ways': 1.18, 'g4-utah': 1.45, 'rot-thesis': 1.0}  # per-graphic text scale overrides
+
+# Every fact, number and quotation below is taken from the team essay, "What Trying Costs: Dickens and
+# the Price of Entry" (final version, 30 Nov. 2026), and cited the way the essay cites it.
+
+G['rot-thesis'] = (2100, 1140, '#c9a24a', 1.0, f"""
+<style>
+body {{ background:#1d1915; color:#f3ead8; }}
+.kicker {{ color:#e0b75a; }} .foot {{ color:#bfb39c; border-top-color:#5a4e3e; }}
+.th {{ font-family:'Cardo',serif; font-size:58px; line-height:1.12; margin:6px 0 26px; }}
+.th b {{ color:#e0b75a; }}
+.fork {{ display:grid; grid-template-columns: 330px 70px 1fr; align-items:center; flex:1; }}
+.ev {{ background:#f3ead8; color:{INK}; border-radius:14px; padding:26px 22px; text-align:center; font-family:'Cardo',serif; font-size:38px; line-height:1.15; }}
+.ev small {{ display:block; font-family:'Crimson Text',serif; font-size:25px; opacity:.8; margin-top:10px; }}
+.arrows {{ height:100%; }}
+.outs {{ display:grid; grid-template-rows:1fr 1fr 1fr; gap:16px; height:100%; }}
+.out {{ display:grid; grid-template-columns: 300px 1fr; align-items:center; gap:22px; background:#2b251f; border-left:12px solid var(--c); padding:12px 24px; }}
+.out h3 {{ font-family:'Cardo',serif; font-size:36px; color:var(--c); line-height:1.05; }}
+.out p {{ font-size:32px; line-height:1.25; }}
+.out p b {{ font-family:'Cardo',serif; }}
+.nowline {{ margin-top:22px; font-size:31px; text-align:center; }}
+.nowline b {{ color:#e0b75a; text-transform:uppercase; letter-spacing:.1em; font-size:.8em; margin-right:10px; }}
+</style>
+<div class="kicker">Thesis</div>
+<div class="th">Debt is a <b>level playing field</b>, but it results in <b>highly unequal outcomes.</b></div>
+<div class="fork">
+ <div class="ev">The same<br>adverse event<small>a lost fortune, an unpaid bill, a failed investment</small></div>
+ <svg class="arrows" viewBox="0 0 70 300" preserveAspectRatio="none"><g stroke="#f3ead8" stroke-width="4" fill="none"><path d="M0 150 C35 150 35 50 70 50"/><path d="M0 150 L70 150"/><path d="M0 150 C35 150 35 250 70 250"/></g></svg>
+ <div class="outs">
+  <div class="out" style="--c:#6cc28a"><h3>With support:<br>recovery</h3><p><b>David</b> overcomes what appears to be the loss of his aunt's wealth.</p></div>
+  <div class="out" style="--c:#e2735f"><h3>Without support:<br>prison</h3><p><b>Micawber, William Dorrit and Arthur Clennam</b> are all jailed for debt. None recovers through his own efforts.</p></div>
+  <div class="out" style="--c:#d9b45a"><h3>A good name:<br>until it's lost</h3><p><b>Merdle</b>'s reputation raises enormous credit, and gives no support once it is gone.</p></div>
+ </div>
+</div>
+<div class="nowline"><b>Today</b>Family wealth and social status decide who borrows, who keeps up the payments, and who recovers.</div>
+{foot('Click for the full thesis · David Destroyers, "What Trying Costs: Dickens and the Price of Entry" (2026)')}""")
 
 G['lobby-dickens-1824'] = (1600, 1090, ACC['lobby'], 1.0, f"""
 <div class="kicker">Before the novels</div><h1>Dickens's Own Debt, 1824</h1><div class="rule"></div>
 <div class="tl">
- <div class="d">Feb. 1824</div><div>John Dickens is imprisoned in the Marshalsea for <b>£40 10s.</b> owed to a baker. His wife and younger children move in with him.</div>
- <div class="d">Spring</div><div>Charles, <b>age twelve</b>, lodges nearby and pastes labels on pots of shoe blacking in a warehouse.</div>
- <div class="d">28 May 1824</div><div>Released after about fourteen weeks, because his mother's death leaves him a <b>£450 inheritance</b>. Freedom arrives from outside the walls.</div>
- <div class="d">1872</div><div>Two years after Dickens's death, John Forster's biography reveals the secret he kept all his life.</div>
+ <div class="d">1824</div><div>John Dickens is imprisoned in the Marshalsea for owing a baker <b>£40 10s.</b> His wife and youngest children move in with him.</div>
+ <div class="d">Age 12</div><div>Charles lodges nearby and sticks labels onto pots of shoe-black in a warehouse.</div>
+ <div class="d">28 May 1824</div><div>After fourteen weeks, John is freed because his mother has died and left him <b>£450</b>. Not by his own efforts.</div>
+ <div class="d">1872</div><div>Two years after Dickens's death, Forster publishes the secret he had hidden all his life.</div>
 </div>
 {foot('Sources: Bishop, "Debtors Prisons: Then and Now"; Allingham; Forster, Life of Charles Dickens')}""")
 
 G['g1-premium'] = (*N, ACC['g1'], 1.0, f"""
 <div class="kicker">Gallery 1 · David Copperfield, ch. 23</div><h1>The Price of a Profession</h1><div class="rule"></div>
 <div style="display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;flex:1">
- <div style="text-align:center"><div class="big" style="font-size:210px">£1,000</div><div class="sub" style="margin-top:10px;max-width:520px">the premium to article David as a proctor at Spenlow and Jorkins</div></div>
+ <div style="text-align:center"><div class="big" style="font-size:210px">£1,000</div><div class="sub" style="margin-top:10px;max-width:520px">the premium for David to be articled as a proctor at Spenlow and Jorkins</div></div>
  <table class="ledger" style="font-size:calc(var(--k) * 28px)">
-  <tr><td>Premium, stamp included</td><td>£1,000</td></tr>
   <tr><td>Paid by</td><td>Betsey Trotwood</td></tr>
-  <tr><td>Paid when</td><td>Up front</td></tr>
+  <tr><td>Paid when</td><td>Before he earns anything</td></tr>
   <tr><td>Repayment expected</td><td>None</td></tr>
   <tr class="total"><td>Refundable?</td><td>No (ch. 35)</td></tr>
  </table>
@@ -106,63 +140,72 @@ G['g1-premium'] = (*N, ACC['g1'], 1.0, f"""
 
 G['g1-cambridge'] = (*L, ACC['g1'], 1.0, quote_card('Gallery 1 · Dickens at twelve', 'The Entry Price He Never Got',
     'They could hardly have been more so if I had been twenty years of age, distinguished at a grammar-school, and going to Cambridge.',
-    '— Charles Dickens on his parents\' contentment while he worked in the blacking warehouse, quoted in Forster\'s <i>Life of Charles Dickens</i> (1872)',
-    'Source: Forster, Life of Charles Dickens, vol. 1, ch. 2', qs=50))
+    '— Charles Dickens, on how satisfied his parents were while he worked in the warehouse',
+    'Source: Forster, The Life of Charles Dickens, vol. 1, ch. 2', qs=50))
 
 G['g1-squeeze'] = (*L, ACC['g1'], 1.0, f"""
-<style>.col{{font-size:calc(var(--k)*31px)}}</style><div class="kicker">Gallery 1 · Today's entry price</div><h1>Who Borrows to Pay for College?</h1><div class="rule"></div>
+<style>.col{{font-size:calc(var(--k)*31px)}}</style><div class="kicker">Gallery 1 · Today's price of entry</div><h1>Who Borrows to Pay for College?</h1><div class="rule"></div>
 <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
- <div class="col"><h2>Lower income</h2>Grants and aid form a partial safety net.<span class="lbl">Dickens</span>Amy Dorrit, working from childhood</div>
- <div class="col" style="background:#fff3e6"><h2>Middle income</h2>Too much income for the most aid, not enough to write the check. <b>Most likely to borrow.</b><span class="lbl">Dickens</span>Micawber, always one remittance short</div>
- <div class="col"><h2>Higher income</h2>Wealthier, college-educated parents pay. Least likely to borrow.<span class="lbl">Dickens</span>David, with Betsey behind him</div>
+ <div class="col"><h2>Lower income</h2>Qualify for the highest levels of financial support.</div>
+ <div class="col" style="background:#fff3e6"><h2>Middle income</h2>Too much for the most aid, not enough to write a check. <b>They borrow.</b><span class="lbl">Dickens</span>David's ambition, without Betsey</div>
+ <div class="col"><h2>Higher income</h2>Parents' money and education: the least need to borrow.<span class="lbl">Dickens</span>David, with Betsey behind him</div>
 </div>
 {foot('Source: Houle, "Disparities in Debt," Sociology of Education (2014)')}""")
 
 G['g2-three-ways'] = (*N, ACC['g2'], 1.0, f"""
-<style>.col{{font-size:calc(var(--k)*35px)}} .col h2{{font-size:calc(var(--k)*44px)}}</style><div class="kicker">Gallery 2 · Ways to pay</div><h1>Three Ways to Pay the Entry Price</h1><div class="rule"></div>
+<style>.col{{font-size:calc(var(--k)*35px)}} .col h2{{font-size:calc(var(--k)*44px)}}</style><div class="kicker">Gallery 2 · Ways to pay</div><h1>Three Ways to Pay the Price of Entry</h1><div class="rule"></div>
 <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
- <div class="col"><h2>1. A backer</h2><span class="lbl">Dickens</span>Betsey pays David's £1,000 premium; Doyce and Meagles free Clennam.<span class="lbl">Today</span>Parents, family savings, grants.</div>
- <div class="col"><h2>2. Status</h2><span class="lbl">Dickens</span>Mr. Merdle raises money on his name alone, until it collapses.<span class="lbl">Today</span>Credit scores, credentials, a co-signer's good name.</div>
- <div class="col"><h2>3. Debt</h2><span class="lbl">Dickens</span>Micawber's bills and I.O.U.s; William Dorrit's twenty-plus years inside.<span class="lbl">Today</span>Student loans, credit cards, parents borrowing for a child.</div>
+ <div class="col"><h2>1. Family money</h2><span class="lbl">Dickens</span>Betsey pays David's £1,000 premium.<span class="lbl">Today</span>Parents who can write the check.</div>
+ <div class="col"><h2>2. A good name</h2><span class="lbl">Dickens</span>Merdle raises credit on his reputation, until it collapses.<span class="lbl">Today</span>Social status.</div>
+ <div class="col"><h2>3. Borrowing</h2><span class="lbl">Dickens</span>Micawber's bills and I.O.U.s.<span class="lbl">Today</span>Student loans.</div>
 </div>
-<div style="font-family:Cardo;font-size:calc(var(--k) * 40px);text-align:center;margin-top:24px">The price is the same. <span style="color:var(--acc)">The terms are not.</span></div>
-{foot('Sources: Dickens, David Copperfield and Little Dorrit; Houle; Federal Reserve, Economic Well-Being of U.S. Households in 2025')}""")
+<div style="font-family:Cardo;font-size:calc(var(--k) * 40px);text-align:center;margin-top:24px">The same price. <span style="color:var(--acc)">Very different terms.</span></div>
+{foot('Sources: Dickens, David Copperfield and Little Dorrit; Houle')}""")
 
-G['g2-traddles'] = (*L, ACC['g2'], 1.0, quote_card('Gallery 2 · Someone else\'s credit', 'Traddles Co-signs',
-    '… the broker carried off my little round table with the marble top, and Sophy\'s flower-pot and stand.',
-    '— Traddles, after a broker breaks up the Micawber household where he lodges, <i>David Copperfield</i>, ch. 34', 'Source: Dickens, David Copperfield, chs. 34, 36',
-    today='Traddles had put his name to two of Micawber\'s bills (ch. 36). Goodwill without capital spreads the loss; a co-signer is liable when the borrower cannot pay.', qs=50))
+G['g2-traddles'] = (*L, ACC['g2'], 1.0, f"""
+<div class="kicker">Gallery 2 · Borrowing on someone else's name</div><h1>Traddles Signs Micawber's Bills</h1><div class="rule"></div>
+<div style="display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;flex:1;gap:10px">
+ <div class="col" style="text-align:center;font-size:calc(var(--k)*32px)"><div class="big" style="font-size:calc(var(--k)*120px)">×2</div>Traddles puts his name to Micawber's bills (ch. 36)</div>
+ <div style="font-size:90px;text-align:center;color:var(--acc)">→</div>
+ <div class="col" style="text-align:center;font-size:calc(var(--k)*32px)"><div class="big" style="font-size:calc(var(--k)*120px)">£0</div>A broker breaks up the house where he lodges, and his few pieces of furniture go (ch. 34)</div>
+</div>
+<div class="today"><b>Lesson</b>Good intentions without capital merely spread the losses.</div>
+{foot('Sources: Dickens, David Copperfield, chs. 34, 36; Ballinger')}""")
 
-G['case-micawber-formula'] = (*C, ACC['rot'], 1.0, f"""
-<div class="kicker">David Copperfield, ch. 12</div><h1 style="font-size:calc(var(--k) * 58px)">Micawber's Formula</h1><div class="rule"></div>
-<table class="ledger" style="font-size:calc(var(--k) * 34px)">
- <tr><td>Annual income</td><td>£20 0s. 0d.</td></tr>
- <tr><td>Annual expenditure</td><td>£19 19s. 6d.</td></tr>
- <tr class="total"><td>Result</td><td>happiness</td></tr>
- <tr><td colspan="2" style="border:none;height:16px"></td></tr>
- <tr><td>Annual income</td><td>£20 0s. 0d.</td></tr>
- <tr><td>Annual expenditure</td><td>£20 0s. 6d.</td></tr>
- <tr class="total"><td>Result</td><td>misery</td></tr>
-</table>
-{foot('Source: Dickens, David Copperfield, ch. 12')}""")
+G['case-equal-terms'] = (*C, ACC['rot'], 1.0, f"""
+<div class="kicker">The fiction of credit</div><h1 style="font-size:calc(var(--k) * 56px)">Equal on Paper</h1><div class="rule"></div>
+<div class="quote" style="--qs:38px">What makes debt different is that it is premised on an assumption of equality.</div>
+<div class="attr" style="font-size:calc(var(--k) * 24px)">— a course reading, quoted in Bishop, "Redemption and Cruelty"</div>
+<div class="today" style="font-size:calc(var(--k) * 27px)"><b>Same terms</b>David's premium and Micawber's bills; a first-generation student's federal loan and a wealthy student's. The equality breaks down as soon as something goes wrong.</div>
+{foot('Source: Bishop, "Redemption and Cruelty: Two Sides of the Same Coin"')}""")
+
+G['case-marshalsea'] = (*C, ACC['rot'], 1.0, f"""
+<div class="kicker">Southwark, London</div><h1 style="font-size:calc(var(--k) * 56px)">The Marshalsea</h1><div class="rule" style="margin-bottom:14px"></div>
+<div class="tl" style="grid-template-columns:150px 1fr;row-gap:12px;font-size:calc(var(--k) * 25px)">
+ <div class="d">Purpose</div><div>Held debtors "until their debts were paid off or settled."</div>
+ <div class="d">1824</div><div>John Dickens is held here for £40 10s.</div>
+ <div class="d">Fiction</div><div>William Dorrit spends over two decades here; Arthur Clennam follows him.</div>
+ <div class="d">1842</div><div>The Marshalsea closes.</div>
+ <div class="d">1869</div><div>The Debtors Act ends jailing for debt, "with the exceptions herein-after mentioned."</div>
+</div>
+{foot('Sources: Allingham; Debtors Act 1869, secs. 4–5; Dickens, Little Dorrit')}""")
 
 G['case-five-per-cent'] = (*C, ACC['rot'], 1.0, f"""
-<div class="kicker">Both novels</div><h1 style="font-size:calc(var(--k) * 58px)">Five Per Cent</h1><div class="rule"></div>
-<div class="quote" style="--qs:36px">I could not receive it as a gift … but if a sufficient sum could be advanced, say at five per cent interest, per annum …</div>
-<div class="attr" style="font-size:calc(var(--k) * 26px)">— Micawber, refusing Betsey's gift, <i>David Copperfield</i>, ch. 52</div>
-<div class="today" style="font-size:calc(var(--k) * 26px)"><b>Little Dorrit</b>Newly rich, Tip Dorrit repays Clennam "at the rate of five per cent. per annum" (bk. 1, ch. 36).</div>
-{foot('Sources: Dickens, David Copperfield, ch. 52; Little Dorrit, bk. 1, ch. 36')}""")
+<div class="kicker">David Copperfield, chs. 52, 54</div><h1 style="font-size:calc(var(--k) * 58px)">Five Per Cent</h1><div class="rule"></div>
+<div class="quote" style="--qs:40px">… at five per cent interest, per annum.</div>
+<div class="attr" style="font-size:calc(var(--k) * 26px)">— Micawber insists Betsey's money be a loan (ch. 52)</div>
+<div class="today" style="font-size:calc(var(--k) * 27px)"><b>Betsey</b>Warned he will be "constantly arrested," she answers: "he must be constantly set free again" (ch. 54).</div>
+{foot('Source: Dickens, David Copperfield, chs. 52, 54')}""")
 
 G['case-betsey-consols'] = (*C, ACC['g1'], 1.0, f"""
-<div class="kicker">David Copperfield, ch. 54</div><h1 style="font-size:calc(var(--k) * 56px)">Betsey's "Ruin"</h1><div class="rule"></div>
-<table class="ledger" style="font-size:calc(var(--k) * 31px)">
- <tr><td>Betsey's fortune, in Consols</td><td>£8,000</td></tr>
- <tr><td>Sold by Betsey: David's articles</td><td>£1,000</td></tr>
- <tr><td>Sold by Betsey: kept "for a rainy day"</td><td>£2,000</td></tr>
- <tr><td>Taken through Heep's fraud</td><td>£5,000</td></tr>
- <tr class="total"><td>Recovered by Traddles and Micawber</td><td>all of it</td></tr>
+<div class="kicker">David Copperfield, chs. 34, 54</div><h1 style="font-size:calc(var(--k) * 56px)">Betsey's "Ruin"</h1><div class="rule"></div>
+<table class="ledger" style="font-size:calc(var(--k) * 32px)">
+ <tr><td>Sold by Betsey herself</td><td>£3,000</td></tr>
+ <tr><td>&nbsp;&nbsp;Paid for David's articles</td><td>£1,000</td></tr>
+ <tr><td>&nbsp;&nbsp;Kept quietly aside</td><td>£2,000</td></tr>
+ <tr class="total"><td>The rest, taken by Heep</td><td>recovered by Traddles</td></tr>
 </table>
-<div class="note" style="font-size:calc(var(--k) * 24px);margin-top:14px">Even Betsey's ruin left a cushion.</div>
+<div class="note" style="font-size:calc(var(--k) * 26px);margin-top:16px">A real setback, with a safety net under it.</div>
 {foot('Source: Dickens, David Copperfield, chs. 34, 54')}""")
 
 G['case-shadow'] = (*C, ACC['g2'], 1.0, quote_card('Little Dorrit, bk. 2, ch. 16', None,
@@ -170,80 +213,76 @@ G['case-shadow'] = (*C, ACC['g2'], 1.0, quote_card('Little Dorrit, bk. 2, ch. 16
     '— on Mr. Merdle, the great financier', 'Source: Dickens, Little Dorrit, bk. 2, ch. 16', qs=46))
 
 G['g3-arrested'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · No one to call on', 'Micawber Is Arrested',
-    'At last Mr. Micawber\'s difficulties came to a crisis, and he was arrested early one morning, and carried over to the King\'s Bench Prison in the Borough.',
-    '— <i>David Copperfield</i>, ch. 11', 'Source: Dickens, David Copperfield, ch. 11',
-    today='Release comes only through the Insolvent Debtors\' Act. Years later, only a backer (Betsey) frees him for good.', qs=50))
+    '… arrested early one morning and carried over to the King\'s Bench Prison.',
+    '— <i>David Copperfield</i>, ch. 11', 'Source: Dickens, David Copperfield, chs. 11–12',
+    today='No one can pay for him. He gets out only through the Insolvent Debtors\' Act (ch. 12).', qs=58, label='Release'))
 
-G['g3-forgery'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · When status fails', 'Mr. Merdle\'s Complaint',
-    '… the late Mr. Merdle\'s complaint had been, simply, Forgery and Robbery.',
-    '— <i>Little Dorrit</i>, bk. 2, ch. 25', 'Source: Dickens, Little Dorrit, bk. 2, ch. 25',
-    today='Merdle\'s name was the collateral. When it failed, the losses fell on investors like Arthur Clennam, who landed in the Marshalsea.', qs=58))
+G['g3-forgery'] = (*P, ACC['g3'], 1.0, quote_card('Gallery 3 · When a good name fails', 'Mr. Merdle\'s Complaint',
+    'Forgery and Robbery.',
+    '— what Merdle\'s "complaint" turns out to have been, <i>Little Dorrit</i>, bk. 2, ch. 25', 'Source: Dickens, Little Dorrit, bk. 2, chs. 25–26',
+    today='Investors like Arthur Clennam, who lands in the Marshalsea.', qs=78, label='Who pays?'))
 
 G['case-who-caught-them'] = (*C, ACC['g3'], 1.0, f"""
-<div class="kicker">Gallery 3 · Same mistake, different cushion</div><h1 style="font-size:calc(var(--k) * 54px)">Who Caught Them?</h1><div class="rule" style="margin-bottom:16px"></div>
+<div class="kicker">Gallery 3 · Same setback, different support</div><h1 style="font-size:calc(var(--k) * 54px)">Who Caught Them?</h1><div class="rule" style="margin-bottom:16px"></div>
 <table class="ledger" style="font-size:calc(var(--k) * 27px)">
- <tr><td><b>David</b>: aunt's "ruin"</td><td>Betsey's cushion; recovers</td></tr>
- <tr><td><b>Micawber</b>: debt, arrest</td><td>Betsey's capital; recovers</td></tr>
+ <tr><td><b>David</b>: aunt's "ruin"</td><td>Betsey's safety net; recovers</td></tr>
+ <tr><td><b>Micawber</b>: debt, arrest</td><td>Betsey's capital; magistrate</td></tr>
  <tr><td><b>John Dickens</b>: Marshalsea</td><td>£450 inheritance; 14 weeks</td></tr>
  <tr><td><b>William Dorrit</b>: Marshalsea</td><td>Inheritance; 20+ years</td></tr>
- <tr><td><b>Clennam</b>: Merdle crash</td><td>Doyce and Meagles; freed</td></tr>
+ <tr><td><b>Clennam</b>: Merdle's crash</td><td>Doyce and Meagles; freed</td></tr>
  <tr><td><b>Merdle</b>: fraud exposed</td><td>No one; suicide</td></tr>
 </table>
 {foot('Sources: Dickens, David Copperfield; Little Dorrit; Allingham')}""")
 
 G['g4-savings'] = (*N, ACC['g4'], 1.0, f"""
-<div class="kicker">Gallery 4 · Who can absorb a setback?</div><h1>Three Months of Emergency Savings</h1>
-<div class="sub">Share of U.S. adults with three months of expenses set aside, by family income, 2025</div>
-{bars([('Under $25,000', 21), ('$25,000–$49,999', 39), ('$50,000–$99,999', 55), ('$100,000 or more', 75)], lw=430, bh=78)}
+<div class="kicker">Gallery 4 · Who can absorb a setback?</div><h1>Three Months of Living Expenses Saved</h1>
+<div class="sub">U.S. adults with three months of expenses put away, by family income, 2025</div>
+{bars([('Under $25,000', 21), ('$100,000 or more', 75)], lw=430, bh=120)}
 {foot('Source: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025 (May 2026)')}""")
 
 G['g4-paid-in-full'] = (*L, ACC['g4'], 1.0, f"""
-<div class="kicker">Gallery 4 · Same loan, different weight</div><h1>Paid the Full Student-Loan Bill</h1>
-<div class="sub">Borrowers required to pay who paid the full amount last month, by family income, 2025</div>
-{bars([('Under $25,000', 42), ('$25,000–$49,999', 47), ('$50,000–$99,999', 70), ('$100,000 or more', 92)], lw=430, bh=70)}
+<div class="kicker">Gallery 4 · Same loan, different weight</div><h1>Who Paid the Full Student-Loan Bill?</h1><div class="rule"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;align-items:center;text-align:center">
+ <div><div class="big" style="font-size:calc(var(--k) * 170px);color:#8f2d2d">&lt; ½</div><div class="sub">of borrowers with family income <b>under $50,000</b></div></div>
+ <div><div class="big" style="font-size:calc(var(--k) * 170px)">92%</div><div class="sub">of borrowers with family income <b>$100,000 or more</b></div></div>
+</div>
+<div class="note" style="font-size:calc(var(--k) * 26px);text-align:center">41% of borrowers who had to repay reported recent difficulty; for 76% of those struggling, the problem was affordability.</div>
 {foot('Source: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025')}""")
-
 G['g4-wisconsin-grant'] = (*L, ACC['g4'], 1.0, f"""
-<div class="kicker">Gallery 4 · What a backer is worth</div><h1>A $3,500-a-Year Backer</h1>
-<div class="sub">Low-income students at Wisconsin's public universities who finished a bachelor's degree in four years (2008 cohort, assigned by lottery)</div>
-{bars([('Not offered the grant', 16.3), ('Offered the grant', 21.0)], maxv=25, lw=440, bh=96)}
-<div class="note" style="font-size:calc(var(--k) * 28px)">+4.7 percentage points, about 29 percent more on-time graduates</div>
+<div class="kicker">Gallery 4 · What support is worth</div><h1>A $3,500-a-Year Backer</h1>
+<div class="sub">Low-income students at Wisconsin's public universities who earned a bachelor's degree within four years</div>
+{bars([('Not offered the grant', 16), ('Offered the grant', 21)], maxv=25, lw=440, bh=96)}
+<div class="note" style="font-size:calc(var(--k) * 28px)">About +4.7 percentage points: roughly 29% more graduates</div>
 {foot('Source: Goldrick-Rab et al., American Journal of Sociology (2016)')}""")
-
 G['g4-400'] = (*L, ACC['g4'], 1.0, f"""
-<div class="kicker">Gallery 4 · The Micawber line</div><h1>An Unexpected $400 Bill</h1><div class="rule"></div>
+<div class="kicker">Gallery 4 · This is Micawber</div><h1>An Unexpected $400 Bill</h1><div class="rule"></div>
 <div style="display:flex;gap:60px;align-items:center;flex:1">
- <div style="text-align:center;flex:0 0 470px"><div class="big" style="font-size:calc(var(--k) * 250px)">12%</div><div class="sub">of U.S. adults could not pay it <b>by any means</b></div></div>
- <div style="font-size:calc(var(--k) * 32px);line-height:1.4">63 percent would cover it with cash or its equivalent. The rest would borrow, sell something, or go without.<br><br><i>"Annual income twenty pounds, annual expenditure twenty pounds ought and six, result misery."</i> <span style="color:#6b6055">(ch. 12)</span></div>
+ <div style="text-align:center;flex:0 0 470px"><div class="big" style="font-size:calc(var(--k) * 250px)">12%</div><div class="sub">of U.S. adults could not pay it <b>in any way</b></div></div>
+ <div style="font-size:calc(var(--k) * 34px);line-height:1.4">Like Micawber, most struggling borrowers are not unwilling to pay. They are unable to.</div>
 </div>
-{foot('Sources: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025; Dickens, David Copperfield')}""")
-
+{foot('Source: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025')}""")
 G['g4-utah'] = (*L, ACC['g4'], 1.0, f"""
-<style>.col{{font-size:calc(var(--k)*29px)}}</style><div class="kicker">Gallery 4 · Does the debtors' prison still exist?</div><h1>The Debt-to-Jail Pipeline</h1><div class="rule"></div>
-<div class="cols" style="grid-template-columns:repeat(4,1fr);gap:18px">
- <div class="col"><h2>1. Lawsuit</h2>A collector sues. Over 95% of these suits end in default judgment.</div>
- <div class="col"><h2>2. Summons</h2>The debtor is ordered to court to answer questions about assets.</div>
- <div class="col"><h2>3. Missed hearing</h2>Work, childcare, or no notice keeps them away.</div>
- <div class="col"><h2>4. Warrant</h2>In Utah, a bench warrant. Washington County bail: $250–$500.</div>
+<style>.col{{font-size:calc(var(--k)*30px)}}</style><div class="kicker">Gallery 4 · Debtors' prison today?</div><h1>A Night in Jail Over Debt</h1><div class="rule"></div>
+<div class="cols" style="grid-template-columns:repeat(3,1fr);gap:20px">
+ <div class="col"><h2>1. Missed hearing</h2>The debtor misses a debt-collection hearing.</div>
+ <div class="col"><h2>2. Bench warrant</h2>In Utah, courts can issue a warrant for arrest.</div>
+ <div class="col"><h2>3. Bail</h2>In Washington County: <b>$250–$500</b>.</div>
 </div>
-<div style="font-size:calc(var(--k) * 30px);margin-top:22px;text-align:center"><i>Micawber was "carried over to the King's Bench Prison." Today the walls are different.</i></div>
+<div style="font-size:calc(var(--k) * 30px);margin-top:22px;text-align:center">People jailed over debt report worry, insomnia, even panic attacks.</div>
 {foot('Source: Bishop, "Do Debtors Prisons Still Exist?" (lecture, 27 Oct. 2026)')}""")
-
 G['case-families-28'] = (*C, ACC['g4'], 1.0, f"""
-<div class="kicker">Gallery 4 · Families become the backer</div>
+<div class="kicker">Gallery 4 · Families become the support</div>
 <div style="display:flex;gap:40px;align-items:center;flex:1">
  <div class="big" style="font-size:calc(var(--k) * 210px)">28%</div>
- <div style="font-size:calc(var(--k) * 33px);line-height:1.35">of adults with student loans owe money for a <b>child's or grandchild's</b> education.</div>
+ <div style="font-size:calc(var(--k) * 33px);line-height:1.35">of adults with student loans are in debt for a <b>child's or grandchild's</b> education.</div>
 </div>
 {foot('Source: Federal Reserve Board, Economic Well-Being of U.S. Households in 2025')}""")
-
-
 ONLY = set(__import__('sys').argv[1:])  # optional: image names to rebuild; none = all
 
 
 async def main():
     async with async_playwright() as p:
-        chrome = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
+        chrome = next((c for c in ['/usr/bin/google-chrome', '/opt/pw-browsers/chromium'] if os.path.exists(c)), None)
         browser = await p.chromium.launch(executable_path=chrome, args=['--no-sandbox'])
         pg = await browser.new_page()
         for name, (w, h, acc, k, body) in G.items():

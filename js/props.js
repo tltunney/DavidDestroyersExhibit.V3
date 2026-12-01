@@ -249,7 +249,131 @@ function mortarboard() {
   return g;
 }
 
-const PROPS = { ledger, key, sewing, coins, fortune, tophat, scales, mortarboard };
+
+// ---------------------------------------------------------------- the Marshalsea, in miniature
+// A model of the debtors' prison in Southwark as it stood in Dickens's day (not to scale): the long
+// brick barrack block where debtors and their families lived, the high spiked wall around the yard,
+// the lodge at the gate, a small chapel, and the yard pump. Units are model meters before fitting.
+const brick = std(0x8a4a33, 0.9);
+const slate = std(0x3b4047, 0.55);
+const stone = std(0xb9ae99, 0.92);
+const cobble = std(0x7d776c, 0.95);
+
+// Brick with rows of sash windows (and a door on the ground floor if asked).
+function facade(cols, rows, { door = -1, arch = false } = {}) {
+  const W = 64 * cols;
+  const H = 96 * rows;
+  return new THREE.MeshStandardMaterial({
+    roughness: 0.9,
+    map: canvasTexture(W, H, (ctx) => {
+      ctx.fillStyle = '#8a4a33';
+      ctx.fillRect(0, 0, W, H);
+      // a faint brick bond
+      ctx.strokeStyle = 'rgba(40,20,10,0.25)';
+      ctx.lineWidth = 1;
+      for (let y = 0; y < H; y += 6) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        for (let x = (y / 6) % 2 ? 0 : 7; x < W; x += 14) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 6); ctx.stroke(); }
+      }
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * 64 + 18;
+          const y = r * 96 + 22;
+          if (r === rows - 1 && c === door) {
+            ctx.fillStyle = '#2a1a12';
+            if (arch) { ctx.beginPath(); ctx.moveTo(x - 4, H); ctx.lineTo(x - 4, y + 22); ctx.arc(x + 14, y + 22, 18, Math.PI, 0); ctx.lineTo(x + 32, H); ctx.fill(); }
+            else ctx.fillRect(x - 2, y + 4, 32, H - y - 4);
+            continue;
+          }
+          ctx.fillStyle = '#e8e0cc'; // stone lintel and sill
+          ctx.fillRect(x - 4, y - 6, 36, 6);
+          ctx.fillRect(x - 4, y + 52, 36, 5);
+          ctx.fillStyle = '#1b1d22';
+          ctx.fillRect(x, y, 28, 52);
+          ctx.strokeStyle = '#d9d2c0'; // glazing bars
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, 28, 52);
+          ctx.beginPath(); ctx.moveTo(x + 14, y); ctx.lineTo(x + 14, y + 52); ctx.moveTo(x, y + 26); ctx.lineTo(x + 28, y + 26); ctx.stroke();
+        }
+      }
+    }),
+  });
+}
+
+// A pitched roof `len` long (along x) over a building `depth` deep.
+function gable(len, depth, height, material) {
+  const shape = new THREE.Shape([new THREE.Vector2(-depth / 2 - 0.015, 0), new THREE.Vector2(depth / 2 + 0.015, 0), new THREE.Vector2(0, height)]);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: len + 0.03, bevelEnabled: false });
+  geo.translate(0, 0, -(len + 0.03) / 2).rotateY(Math.PI / 2);
+  return new THREE.Mesh(geo, material);
+}
+
+// A brick building: windows on the long faces, plainer ends, a slate roof and chimney stacks.
+function building(g, { x, z, len, depth, floors, cols, door = -1, arch = false, chimneys = 0, roof = 0.1 }) {
+  const h = floors * 0.12;
+  const front = facade(cols, floors, { door, arch });
+  const back = facade(cols, floors);
+  const end = facade(Math.max(1, Math.round(cols * depth / len)), floors);
+  const mats = [end, end, brick, brick, front, back];
+  const body = piece(g, new THREE.BoxGeometry(len, h, depth), mats, x, h / 2, z);
+  const r = gable(len, depth, roof, slate);
+  r.position.set(x, h, z);
+  g.add(r);
+  piece(g, new THREE.BoxGeometry(len + 0.02, 0.012, depth + 0.02), stone, x, h + 0.004, z); // cornice
+  for (let i = 0; i < chimneys; i++) {
+    const cx = x - len / 2 + (len / chimneys) * (i + 0.5);
+    piece(g, new THREE.BoxGeometry(0.05, 0.1, 0.03), brick, cx, h + roof * 0.6 + 0.04, z);
+    for (const dx of [-0.012, 0.012]) piece(g, new THREE.CylinderGeometry(0.007, 0.007, 0.025, 8), std(0xa0603c, 0.8), cx + dx, h + roof * 0.6 + 0.1, z);
+  }
+  return body;
+}
+
+function marshalsea() {
+  const g = new THREE.Group();
+  const W = 2.2; // the walled site, x
+  const D = 0.95; // and z
+  piece(g, new THREE.BoxGeometry(W + 0.16, 0.05, D + 0.16), MAT.mahogany, 0, -0.025, 0); // display base
+  piece(g, new THREE.BoxGeometry(W, 0.006, D), cobble, 0, 0.003, 0); // the yard
+  // the long barrack block of debtors' rooms along the back of the yard
+  building(g, { x: -0.15, z: -D / 2 + 0.17, len: 1.5, depth: 0.22, floors: 3, cols: 16, chimneys: 8, roof: 0.09 });
+  // the chapel at the east end, with a little bell turret
+  building(g, { x: 0.82, z: -D / 2 + 0.2, len: 0.34, depth: 0.28, floors: 2, cols: 3, door: 1, arch: true, roof: 0.12 });
+  piece(g, new THREE.BoxGeometry(0.06, 0.07, 0.06), stone, 0.82, 0.24 + 0.12 + 0.02, -D / 2 + 0.2);
+  piece(g, new THREE.ConeGeometry(0.05, 0.08, 4).rotateY(Math.PI / 4), slate, 0.82, 0.24 + 0.12 + 0.095, -D / 2 + 0.2);
+  // the lodge at the gate, set into the front wall, where visitors and debtors were let in and out
+  building(g, { x: -0.55, z: D / 2 - 0.1, len: 0.36, depth: 0.2, floors: 2, cols: 4, door: 1, arch: true, chimneys: 1, roof: 0.1 });
+  // the high wall around everything, topped with iron spikes
+  const wallH = 0.3;
+  const t = 0.025;
+  const runs = [
+    [0, -D / 2, W, t], [-W / 2, 0, t, D], [W / 2, 0, t, D], // back and sides
+    [(-W / 2 + (-0.55 - 0.18)) / 2, D / 2, (-0.55 - 0.18) + W / 2, t], // front, west of the lodge
+    [((-0.55 + 0.18) + W / 2) / 2, D / 2, W / 2 - (-0.55 + 0.18), t], // front, east of the lodge
+  ];
+  for (const [x, z, w, d] of runs) {
+    piece(g, new THREE.BoxGeometry(w, wallH, d), brick, x, wallH / 2, z);
+    piece(g, new THREE.BoxGeometry(w + 0.004, 0.012, d + 0.012), stone, x, wallH + 0.006, z); // coping
+    // a rail of spikes along the top
+    const along = w > d;
+    const n = Math.round((along ? w : d) / 0.035);
+    const spikes = new THREE.InstancedMesh(new THREE.ConeGeometry(0.005, 0.03, 5), M.iron, n);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      const o = -((along ? w : d) / 2) + ((along ? w : d) / n) * (i + 0.5);
+      m.makeTranslation(along ? x + o : x, wallH + 0.027, along ? z : z + o);
+      spikes.setMatrixAt(i, m);
+    }
+    g.add(spikes);
+    rodBetween(g, new THREE.Vector3(along ? x - w / 2 : x, wallH + 0.018, along ? z : z - d / 2), new THREE.Vector3(along ? x + w / 2 : x, wallH + 0.018, along ? z : z + d / 2), 0.003, M.iron);
+  }
+  // the yard pump, and a bench against the block
+  piece(g, new THREE.CylinderGeometry(0.018, 0.022, 0.1, 10), M.iron, 0.25, 0.05, 0.12);
+  piece(g, new THREE.BoxGeometry(0.06, 0.008, 0.008), M.iron, 0.28, 0.09, 0.12);
+  piece(g, new THREE.BoxGeometry(0.2, 0.02, 0.04), M.wood, -0.3, 0.02, -D / 2 + 0.31);
+  return g;
+}
+
+const PROPS = { ledger, key, sewing, coins, fortune, tophat, scales, mortarboard, marshalsea };
 export const PROP_NAMES = Object.keys(PROPS);
 
 // Builds the named prop, scaled up to fill the case's felt (about 1.1 m wide, 0.5 m deep and 0.45 m
