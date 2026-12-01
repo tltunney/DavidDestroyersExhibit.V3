@@ -1,4 +1,4 @@
-// A pair of tall mahogany doors with glass panes that the visitor opens and closes (E, a click, or a
+// A pair of tall solid mahogany doors that the visitor opens and closes (E, a click, or a
 // tap): { type:'doors', wall:'north', at:0, width:5, title }. They swing into the room on brass
 // hinges, and block the way while they're shut.
 import * as THREE from 'three';
@@ -25,12 +25,16 @@ function leaf(w, h, astragal = false) {
   // a raised panel below the lock rail
   box(w - rail * 2, 1.05 - 0.28 - rail / 2, t * 0.6, MAT.mahogany, w / 2, (0.28 + 1.05 - rail / 2) / 2, 0);
   for (const side of [-1, 1]) box(w - rail * 2 - 0.12, 0.5, 0.012, MAT.trim, w / 2, 0.66, side * (t * 0.3 + 0.006));
-  // glass above it, split by glazing bars, so the rotunda shows through
-  const glassH = h - rail - 1.05 - rail / 2;
-  const glassY = 1.05 + rail / 2 + glassH / 2;
-  piece(g, new THREE.BoxGeometry(w - rail * 2, glassH, 0.012), MAT.glass, w / 2, glassY, 0);
-  box(0.035, glassH, t * 0.7, MAT.mahogany, w / 2, glassY, 0);
-  for (const k of [1, 2]) box(w - rail * 2, 0.035, t * 0.7, MAT.mahogany, w / 2, 1.05 + rail / 2 + (glassH * k) / 3, 0);
+  // solid above it too: a tall raised panel with a moulded border on each face
+  const upperH = h - rail - 1.05 - rail / 2;
+  const upperY = 1.05 + rail / 2 + upperH / 2;
+  box(w - rail * 2, upperH, t * 0.6, MAT.mahogany, w / 2, upperY, 0);
+  for (const side of [-1, 1]) {
+    const z = side * (t * 0.3 + 0.006);
+    box(w - rail * 2 - 0.12, 0.03, 0.012, MAT.trim, w / 2, upperY + upperH / 2 - 0.09, z);
+    box(w - rail * 2 - 0.12, 0.03, 0.012, MAT.trim, w / 2, upperY - upperH / 2 + 0.09, z);
+    for (const dx of [-1, 1]) box(0.03, upperH - 0.18, 0.012, MAT.trim, w / 2 + dx * ((w - rail * 2 - 0.12) / 2 - 0.015), upperY, z);
+  }
   // brass push plate and pull handle near the meeting stile, on both faces
   for (const side of [-1, 1]) {
     box(0.1, 0.32, 0.006, MAT.brass, w - 0.26, 1.35, side * (t / 2 + 0.003));

@@ -59,7 +59,7 @@
 //    case      glass display case on a mahogany cabinet
 //              { type:'case', x, z, rotation, title, subtitle, description, image, prop }
 //              prop: a small model under the glass (see js/props.js), e.g. 'marshalsea', 'ledger', 'key'
-//    doors     a pair of glazed doors in a doorway that open and close: { type:'doors', wall, at, width, title }
+//    doors     a pair of solid doors in a doorway that open and close: { type:'doors', wall, at, width, title }
 //
 //  `description` can be one string or an array of paragraphs.
 //  Every painting, panel, and pedestal can be clicked (or press E) for details.
