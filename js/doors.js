@@ -8,6 +8,11 @@ import { MAT } from './materials.js';
 import { piece } from './util.js';
 import { blocked } from './player.js';
 
+// Doorways whose doors are shut, as "roomA|roomB" (ids, sorted). app.js doesn't draw the rooms
+// behind a shut door. `doorsChanged` counts openings and closings so it knows when to look again.
+export const shutDoorways = new Set();
+export let doorsChanged = 0;
+
 const OPEN_ANGLE = THREE.MathUtils.degToRad(92);
 const SWING_SECONDS = 1.3;
 
@@ -71,6 +76,16 @@ export function buildDoors(room, ex) {
   addCollider(p.x, p.z, SIDES[ex.wall].horizontal ? width : 0.3, SIDES[ex.wall].horizontal ? 0.3 : width);
   const wall = colliders[colliders.length - 1];
 
+  const behind = room.doors[ex.wall]?.find((d) => Math.abs(d.at - (ex.at ?? 0)) < 0.01)?.to;
+  const doorway = behind ? [room.id, behind.id].sort().join('|') : null;
+  const setShut = (shut) => {
+    if (!doorway) return;
+    if (shut) shutDoorways.add(doorway);
+    else shutDoorways.delete(doorway);
+    doorsChanged++;
+  };
+  setShut(true);
+
   const door = {
     id: ex.id,
     title: ex.title ?? 'the doors',
@@ -85,8 +100,10 @@ export function buildDoors(room, ex) {
         }
         target = 0;
         door.verb = 'Open';
+        closing = true;
       } else {
         colliders.splice(colliders.indexOf(wall), 1);
+        setShut(false); // show what's behind as soon as they start to open
         target = 1;
         door.verb = 'Close';
       }
@@ -99,11 +116,18 @@ export function buildDoors(room, ex) {
   // swing: eased toward open (1) or shut (0)
   let target = 0;
   let amount = 0;
+  let closing = false;
   let last = null;
   animators.push((time) => {
     const dt = last === null ? 0 : Math.min(time - last, 0.05);
     last = time;
-    if (amount === target) return;
+    if (amount === target) {
+      if (closing) {
+        closing = false;
+        setShut(true); // hide what's behind once they're fully shut
+      }
+      return;
+    }
     amount = target > amount ? Math.min(target, amount + dt / SWING_SECONDS) : Math.max(target, amount - dt / SWING_SECONDS);
     const eased = amount * amount * (3 - 2 * amount);
     left.rotation.y = -OPEN_ANGLE * eased;

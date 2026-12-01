@@ -8,6 +8,7 @@ import { buildRoom } from './rooms.js';
 import { buildRotunda } from './rotunda.js';
 import { captureReflectionsWhenLoaded } from './reflections.js';
 import { mergeStatic } from './batching.js';
+import { shutDoorways, doorsChanged } from './doors.js';
 import { placePlayer, teleportTo, updateMovement, blocked, isPlaying } from './player.js';
 import { updateUI, setLoading, music } from './ui.js';
 
@@ -59,18 +60,22 @@ for (const room of ROOMS) {
   }
 }
 const seeThrough = (r) => r.passage || r.shape === 'octagon';
+const open = (a, b) => !shutDoorways.has([a.id, b.id].sort().join('|')); // no shut door between them
+const openNeighbours = (r) => [...neighbours.get(r)].filter((n) => open(r, n));
 function visibleFrom(room) {
-  const seen = new Set([room, ...neighbours.get(room)]);
-  for (const next of neighbours.get(room)) if (seeThrough(next) || seeThrough(room)) for (const far of neighbours.get(next)) seen.add(far);
+  const seen = new Set([room, ...openNeighbours(room)]);
+  for (const next of openNeighbours(room)) if (seeThrough(next) || seeThrough(room)) for (const far of openNeighbours(next)) seen.add(far);
   return seen;
 }
 let shownFrom = null;
+let shownDoors = -1;
 function showNearby() {
   // shadows are drawn only now and then, and must include every room when they are
   if (renderer.shadowMap.needsUpdate) return showAll();
   const room = roomAt(camera.position.x, camera.position.z);
-  if (!room || room === shownFrom) return; // standing in a doorway: keep what was shown
+  if (!room || (room === shownFrom && shownDoors === doorsChanged)) return; // in a doorway: keep what was shown
   shownFrom = room;
+  shownDoors = doorsChanged;
   const seen = visibleFrom(room);
   for (const { room: r, group } of built) group.visible = seen.has(r);
 }

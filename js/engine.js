@@ -20,9 +20,9 @@ export const BUILT_IN_GRAPHICS = (() => {
 })();
 // Smoothed edges (multisampling) cost built-in graphics a lot of memory traffic on every frame.
 export const renderer = new THREE.WebGLRenderer({ antialias: !BUILT_IN_GRAPHICS, powerPreference: 'high-performance' });
-// At most 1.5 pixels per screen pixel (sharper costs a lot and looks the same), and one pixel per
-// screen pixel on built-in graphics. app.js lowers it further on computers that can't keep up.
-export const MAX_PIXEL_RATIO = Math.min(window.devicePixelRatio, BUILT_IN_GRAPHICS ? 1 : 1.5);
+// Start sharp (up to 2 pixels per screen pixel, 1.25 on built-in graphics); app.js times a few frames
+// behind the start screen and lowers it on computers that can't keep up.
+export const MAX_PIXEL_RATIO = Math.min(window.devicePixelRatio, BUILT_IN_GRAPHICS ? 1.25 : 2);
 renderer.setPixelRatio(MAX_PIXEL_RATIO);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;

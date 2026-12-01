@@ -34,7 +34,7 @@ export function captureReflectionsWhenLoaded(rooms, onDone = () => {}) {
 
 function capture(rooms) {
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const target = new THREE.WebGLCubeRenderTarget(SMALL_SCREEN ? 128 : 256, { type: THREE.HalfFloatType });
+  const target = new THREE.WebGLCubeRenderTarget(SMALL_SCREEN ? 128 : 512, { type: THREE.HalfFloatType });
   const cubeCamera = new THREE.CubeCamera(0.1, 120, target);
   scene.add(cubeCamera);
   for (const { room, group } of rooms) {
